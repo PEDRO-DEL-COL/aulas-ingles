@@ -26,6 +26,12 @@ describe('paleta da marca', () => {
     }
   })
 
+  it('nome e slogan da marca', async () => {
+    const { brand } = await import('./brand')
+    expect(brand.name).toBe('Teacher Maju')
+    expect(brand.tagline).toBe('English that opens doors.')
+  })
+
   it.each<[Key, Key]>([
     ['--foreground', '--background'],
     ['--foreground', '--card'],
@@ -37,6 +43,19 @@ describe('paleta da marca', () => {
     ['--foreground', '--accent'],
     ['--peach-text', '--background'],
     ['--peach-text', '--peach'],
+    ['--peach-text', '--card'],
+    ['--sage-text', '--background'],
+    ['--sage-text', '--card'],
+    ['--teal-text', '--background'],
+    ['--teal-text', '--card'],
+    ['--teal-text', '--teal-soft'],
+    ['--terracotta-text', '--background'],
+    ['--terracotta-text', '--card'],
+    ['--terracotta-text', '--terracotta-soft'],
+    ['--gold-text', '--background'],
+    ['--gold-text', '--card'],
+    ['--gold-text', '--gold-soft'],
+    ['--ocean-text', '--ocean-soft'],
     ['--sage-text', '--secondary'],
     ['--success-foreground', '--success'],
     ['--warning', '--warning-soft'],

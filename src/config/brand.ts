@@ -11,29 +11,41 @@ import { buildWhatsAppLink } from '@/lib/whatsapp'
  * e que os pares de texto mantêm contraste AA >= 4.5:1).
  */
 export const brandColors = {
-  '--background': '#FBF8F3', // creme
-  '--foreground': '#2E3045', // azul-ardósia suave (não é preto)
+  '--background': '#F8F5EF', // creme
+  '--foreground': '#14243A', // azul-noite (não é preto)
   '--card': '#FFFFFF',
-  '--card-foreground': '#2E3045',
+  '--card-foreground': '#14243A',
   '--popover': '#FFFFFF',
-  '--popover-foreground': '#2E3045',
-  '--primary': '#5650A0', // lavanda profunda
+  '--popover-foreground': '#14243A',
+  '--primary': '#0D3B66', // azul oceano
   '--primary-foreground': '#FFFFFF',
-  '--secondary': '#E3EEE6', // verde-sálvia claro
-  '--secondary-foreground': '#2E3045',
-  '--muted': '#EEEBF8', // lavanda clarinho
-  '--muted-foreground': '#5B5E78',
-  '--accent': '#FDE6D8', // pêssego
-  '--accent-foreground': '#2E3045',
-  '--border': '#E3DEEE',
-  '--input': '#CFC9E4',
-  '--ring': '#7B74C9',
-  '--sky': '#E4EFFA', // céu claro (fundos)
-  '--peach': '#FDE6D8',
-  '--sage': '#E3EEE6',
-  '--lavender': '#EEEBF8',
-  '--peach-text': '#9A4A1E', // pêssego escuro, texto sobre creme/pêssego
-  '--sage-text': '#2F6B55', // sálvia escuro, texto sobre creme/sálvia
+  '--secondary': '#DDF0ED', // verde-água claro
+  '--secondary-foreground': '#14243A',
+  '--muted': '#EFEBE1', // creme mais escuro
+  '--muted-foreground': '#4B5A6E',
+  '--accent': '#FBE3DB', // terracota claro
+  '--accent-foreground': '#14243A',
+  '--border': '#E4DDCE',
+  '--input': '#C9C1AE',
+  '--ring': '#2A8F9A', // azul-esverdeado (entre oceano e verde-água)
+  '--sky': '#E3EDF6', // azul claro
+  '--peach': '#FBE3DB', // terracota claro
+  '--sage': '#DDF0ED', // verde-água claro
+  '--lavender': '#F6EFD8', // creme/dourado claro
+  '--peach-text': '#A93E25', // terracota escuro, texto sobre creme/claros
+  '--sage-text': '#1F6F66', // verde-água escuro, texto sobre creme/claros
+  '--ocean': '#0D3B66',
+  '--ocean-soft': '#E3EDF6',
+  '--ocean-text': '#0D3B66',
+  '--teal': '#2A9D8F', // só ícones/linhas/fundos (contraste < 4.5 como texto)
+  '--teal-soft': '#DDF0ED',
+  '--teal-text': '#1F6F66',
+  '--terracotta': '#E76F51', // só ícones/linhas/fundos
+  '--terracotta-soft': '#FBE3DB',
+  '--terracotta-text': '#A93E25',
+  '--gold': '#E9C46A', // só linhas/selos/detalhes
+  '--gold-soft': '#FAF0D2',
+  '--gold-text': '#7A5A00',
   '--success': '#2F6F4F',
   '--success-foreground': '#FFFFFF',
   '--warning': '#7A5200', // âmbar escuro (texto)
@@ -183,11 +195,11 @@ const faq: Faq[] = [
 ]
 
 export const brand = {
-  name: 'Inglês com [Nome]',
+  name: 'Teacher Maju',
   teacherName: '[Nome da professora]',
-  tagline: 'Aulas particulares de inglês online, no seu ritmo',
+  tagline: 'English that opens doors.',
   description:
-    'Aulas particulares de inglês online pelo Google Meet, com plano sob medida, materiais e acompanhamento na área do aluno.',
+    'Teacher Maju — English Lessons. Aulas particulares de inglês online pelo Google Meet, com plano sob medida, materiais e acompanhamento na área do aluno.',
   /** Opcional, ex.: 'Belo Horizonte, MG'. Vazio = não exibe. */
   city: '',
   /** PLACEHOLDER (usado na página de privacidade) */

@@ -1,45 +1,113 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
-/* Fonte única (Nunito variável, só subset latin, ~39 kB), auto-hospedada */
+/* Fontes auto-hospedadas, só subset latin: Playfair Display (logo/títulos), Montserrat (texto/interface), Caveat (anotações, com moderação) */
 @font-face {
-  font-family: 'Nunito Variable';
+  font-family: 'Playfair Display Variable';
   font-style: normal;
   font-display: swap;
-  font-weight: 200 1000;
-  src: url('../node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2')
+  font-weight: 400 900;
+  src: url('../node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2')
     format('woff2-variations');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
     U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+@font-face {
+  font-family: 'Playfair Display Variable';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url('../node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-italic.woff2')
+    format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Montserrat Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../node_modules/@fontsource/caveat/files/caveat-latin-400-normal.woff2')
+    format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('../node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2')
+    format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
+/*
+ * Teacher Maju — English Lessons. Paleta documentada em src/config/brand.ts (brandColors); mantenha os dois iguais.
+ * Marca: azul oceano #0D3B66 (âncora), verde-água #2A9D8F, terracota #E76F51, dourado #E9C46A, creme #F8F5EF.
+ * Contrastes (WCAG, razão):
+ *   foreground #14243A / background #F8F5EF = 14.4 ; / card branco = 15.6
+ *   primary-foreground #FFFFFF / primary #0D3B66 = 11.5 ; primary / background = 10.5
+ *   muted-foreground #4B5A6E / background 6.5, / muted #EFEBE1 5.9, / secondary #DDF0ED 5.9
+ *   teal-text #1F6F66 / creme 5.5, / branco 6.0, / teal-soft 5.0
+ *   terracotta-text #A93E25 / creme 5.7, / branco 6.2, / terracotta-soft 5.0
+ *   gold-text #7A5A00 / creme 5.9, / branco 6.4, / gold-soft 5.6
+ * Os tons puros (teal, terracotta, gold) NÃO servem como texto sobre creme (contraste < 4.5): use só em
+ * ícones, linhas, selos e fundos; para texto use os -text.
+ */
 :root {
-  /* Paleta: documentada em src/config/brand.ts (brandColors). Mantenha os dois iguais. */
   --radius: 1rem;
-  --background: #fbf8f3;
-  --foreground: #2e3045;
+  --background: #f8f5ef;
+  --foreground: #14243a;
   --card: #ffffff;
-  --card-foreground: #2e3045;
+  --card-foreground: #14243a;
   --popover: #ffffff;
-  --popover-foreground: #2e3045;
-  --primary: #5650a0;
+  --popover-foreground: #14243a;
+  --primary: #0d3b66;
   --primary-foreground: #ffffff;
-  --secondary: #e3eee6;
-  --secondary-foreground: #2e3045;
-  --muted: #eeebf8;
-  --muted-foreground: #5b5e78;
-  --accent: #fde6d8;
-  --accent-foreground: #2e3045;
-  --border: #e3deee;
-  --input: #cfc9e4;
-  --ring: #7b74c9;
-  --sky: #e4effa;
-  --peach: #fde6d8;
-  --sage: #e3eee6;
-  --lavender: #eeebf8;
-  --peach-text: #9a4a1e;
-  --sage-text: #2f6b55;
+  --secondary: #ddf0ed;
+  --secondary-foreground: #14243a;
+  --muted: #efebe1;
+  --muted-foreground: #4b5a6e;
+  --accent: #fbe3db;
+  --accent-foreground: #14243a;
+  --border: #e4ddce;
+  --input: #c9c1ae;
+  --ring: #2a8f9a;
+  --sky: #e3edf6;
+  --peach: #fbe3db;
+  --sage: #ddf0ed;
+  --lavender: #f6efd8;
+  --peach-text: #a93e25;
+  --sage-text: #1f6f66;
+  --ocean: #0d3b66;
+  --ocean-soft: #e3edf6;
+  --ocean-text: #0d3b66;
+  --teal: #2a9d8f;
+  --teal-soft: #ddf0ed;
+  --teal-text: #1f6f66;
+  --terracotta: #e76f51;
+  --terracotta-soft: #fbe3db;
+  --terracotta-text: #a93e25;
+  --gold: #e9c46a;
+  --gold-soft: #faf0d2;
+  --gold-text: #7a5a00;
   --success: #2f6f4f;
   --success-foreground: #ffffff;
   --warning: #7a5200;
@@ -82,10 +150,23 @@
   --color-lavender: var(--lavender);
   --color-peach-text: var(--peach-text);
   --color-sage-text: var(--sage-text);
+  --color-ocean: var(--ocean);
+  --color-ocean-soft: var(--ocean-soft);
+  --color-ocean-text: var(--ocean-text);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-teal-text: var(--teal-text);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-soft: var(--terracotta-soft);
+  --color-terracotta-text: var(--terracotta-text);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-text: var(--gold-text);
   --font-sans:
-    'Nunito Variable', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI',
-    Roboto, sans-serif;
-  --font-heading: var(--font-sans);
+    'Montserrat Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+  --font-heading: 'Playfair Display Variable', Georgia, 'Times New Roman', serif;
+  --font-script: 'Caveat', 'Segoe Script', cursive;
 }
 
 @layer base {
@@ -117,7 +198,7 @@ html {
   }
 }
 
-/* Microanimações: tudo desligado com prefers-reduced-motion */
+/* Microanimações de viagem: tudo desligado com prefers-reduced-motion */
 @media (prefers-reduced-motion: no-preference) {
   .float-slow {
     animation: float-slow 9s ease-in-out infinite;
@@ -125,8 +206,15 @@ html {
   .float-slower {
     animation: float-slow 13s ease-in-out -4s infinite;
   }
+  /* Alias antigo (landing ainda usa): pulso discreto em vez de brilho */
   .twinkle {
-    animation: twinkle 5s ease-in-out infinite;
+    animation: soft-pulse 6s ease-in-out infinite;
+  }
+  .route-dash {
+    animation: route-dash 1.6s linear infinite;
+  }
+  .airmail-stripe {
+    animation: airmail-stripe 2.4s linear infinite;
   }
   [data-reveal='hidden'] {
     opacity: 0;
@@ -143,6 +231,24 @@ html {
   }
 }
 
+/* Linha pontilhada (rota): use em SVG com stroke-dasharray (ex.: strokeDasharray="1 7" + strokeLinecap="round"). */
+.route-dash {
+  stroke-dasharray: 1 7;
+  stroke-linecap: round;
+}
+
+/* Faixa diagonal de envelope aéreo (azul/terracota sobre creme), para bordas: defina a altura (ex.: h-1.5) */
+.airmail-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--ocean) 0 12px,
+    var(--background) 12px 20px,
+    var(--terracotta) 20px 32px,
+    var(--background) 32px 40px
+  );
+  background-size: 56.57px 56.57px;
+}
+
 @keyframes float-slow {
   0%,
   100% {
@@ -153,14 +259,24 @@ html {
   }
 }
 
-@keyframes twinkle {
+@keyframes soft-pulse {
   0%,
   100% {
     opacity: 1;
-    transform: scale(1);
   }
   50% {
-    opacity: 0.55;
-    transform: scale(0.88);
+    opacity: 0.6;
+  }
+}
+
+@keyframes route-dash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+@keyframes airmail-stripe {
+  to {
+    background-position: 56.57px 0;
   }
 }
