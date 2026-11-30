@@ -6,6 +6,27 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ## [Não publicado]
 
+## [0.24.0] - 2026-11-30
+
+Repaginação visual completa com a identidade **Teacher Maju**.
+
+### Adicionado
+
+- Base da identidade: paleta (azul-marinho, verde-água, terracota, dourado e creme), fontes Playfair Display (títulos), Montserrat (texto) e Caveat (detalhes manuscritos), logo, monograma MJ e favicon, recriados em SVG (`src/components/brand/`).
+- Landing com elementos de viagem: globo e rota pontilhada no hero, selos e carimbos postais, depoimentos com avião no lugar de estrelas, CTA final com rota em arco.
+- Logo com variante para fundo escuro: prop `tone="light"` (texto creme, rota e filetes dourados, sublinhado terracota). Uso: `<Logo tone="light" />` sobre fundos azuis.
+- Componente `TravelHint` (avião com rota pontilhada) para telas "Em breve".
+
+### Alterado
+
+- Área logada, login, 404 e privacidade reorganizados na nova identidade.
+- Cores de estado do calendário revistas (realizada, agendada, falta, cancelada, reposição).
+- Polimento: globo redesenhado (oceano claro, continentes estilizados, meridianos curvos discretos, contorno fino), no hero e no logo; avião de papel substituído por silhueta de avião real (um único path) em hero, logo, monograma, CTA, selos e avaliações; avião do hero alinhado à tangente do fim da rota; cabeçalho com logo de 48px (md+) e 44px (celular) e "ENGLISH LESSONS" maior; no Sobre, o cartão-postal mostra o monograma MJ enquanto o currículo não foi publicado (iniciais continuam para nome real sem foto).
+
+### Removido
+
+- Formas antigas `Star`, `Cloud`, `Blob` e `Wave` de `Decor.tsx`, a classe `.twinkle` e a animação `soft-pulse`.
+
 ## [0.23.0] - 2026-11-22
 
 ### Adicionado

@@ -2,7 +2,7 @@ import { ArrowLeft, Sparkles } from 'lucide-react'
 import type { ComponentType, ReactNode } from 'react'
 import { Link } from 'react-router'
 
-import { Cloud, Star } from '@/components/brand/Decor'
+import { TravelHint } from '@/components/brand/Decor'
 import { Button } from '@/components/ui/button'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 
@@ -23,8 +23,7 @@ export function ComingSoon({
   useDocumentTitle(title)
   return (
     <section className="relative mx-auto mt-6 max-w-md overflow-hidden rounded-2xl border bg-lavender p-8 text-center">
-      <Cloud className="absolute -top-2 -left-4 h-10 text-card" />
-      <Star className="absolute top-5 right-6 size-5 text-primary/30" />
+      <TravelHint className="absolute top-4 right-4 w-20 text-primary/30" />
       <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-card text-primary shadow-xs">
         <Icon aria-hidden={true} className="size-8" />
       </div>

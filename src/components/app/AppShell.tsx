@@ -19,7 +19,11 @@ export function AppShell({ children, nav }: { children: ReactNode; nav?: ReactNo
     <div className="flex min-h-svh flex-col bg-background text-foreground">
       <header className="border-b bg-card">
         <div className="mx-auto flex max-w-5xl items-start justify-between gap-3 px-4 py-3">
-          <Link to="/" className="shrink-0 pt-1" aria-label="Teacher Maju — página inicial">
+          <Link
+            to="/"
+            className="shrink-0 pt-1"
+            aria-label="Teacher Maju — página inicial"
+          >
             <Logo variant="horizontal" size={36} decorative />
           </Link>
           <div className="flex shrink-0 flex-col items-end gap-2">

@@ -206,10 +206,6 @@ html {
   .float-slower {
     animation: float-slow 13s ease-in-out -4s infinite;
   }
-  /* Alias antigo (landing ainda usa): pulso discreto em vez de brilho */
-  .twinkle {
-    animation: soft-pulse 6s ease-in-out infinite;
-  }
   .route-dash {
     animation: route-dash 1.6s linear infinite;
   }
@@ -256,16 +252,6 @@ html {
   }
   50% {
     transform: translateY(-10px);
-  }
-}
-
-@keyframes soft-pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.6;
   }
 }
 

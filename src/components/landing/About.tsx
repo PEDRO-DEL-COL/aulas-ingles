@@ -2,6 +2,7 @@ import { Award, BriefcaseBusiness, Check, GraduationCap, Languages } from 'lucid
 import { useState } from 'react'
 
 import { Postmark, Stamp } from '@/components/brand/Decor'
+import { Monogram } from '@/components/brand/Logo'
 import { Reveal } from '@/components/brand/Reveal'
 import { brand } from '@/config/brand'
 
@@ -19,6 +20,7 @@ export function About() {
   const { about, aboutSource } = usePublicSite()
   const [failedUrl, setFailedUrl] = useState<string | null>(null)
   const showPhoto = !!about.photoUrl && failedUrl !== about.photoUrl
+  const usesMonogram = aboutSource === 'fallback'
   const groups = [
     { title: 'Formação', icon: GraduationCap, items: about.education },
     { title: 'Experiência', icon: BriefcaseBusiness, items: about.experience },
@@ -50,7 +52,11 @@ export function About() {
                 aria-label={`Foto de ${about.displayName} (em breve)`}
                 className="flex aspect-[4/5] w-full items-center justify-center rounded-sm bg-ocean-soft font-heading text-6xl font-bold text-primary italic"
               >
-                {initials(about.displayName)}
+                {usesMonogram ? (
+                  <Monogram size={120} decorative />
+                ) : (
+                  initials(about.displayName)
+                )}
               </div>
             )}
             <Stamp className="absolute -top-4 -right-4" />

@@ -5,7 +5,10 @@ import type { LessonStatus } from '@/features/aluno/lessons'
 /** Ícone + cores do estado de uma aula (sempre acompanhado de texto, nunca só cor). */
 export const LESSON_VISUAL: Record<LessonStatus, { Icon: LucideIcon; tone: string }> = {
   agendada: { Icon: Clock, tone: 'border-primary/30 bg-sky/70 text-primary' },
-  reposicao: { Icon: Repeat, tone: 'border-dashed border-primary/60 bg-card text-primary' },
+  reposicao: {
+    Icon: Repeat,
+    tone: 'border-dashed border-primary/60 bg-card text-primary',
+  },
   realizada: { Icon: Check, tone: 'border-sage-text/30 bg-sage text-sage-text' },
   falta_aluno: {
     Icon: UserX,

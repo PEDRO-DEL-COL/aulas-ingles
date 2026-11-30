@@ -17,7 +17,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-30 border-b border-border/70 bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link to="/" className="flex items-center rounded-md">
-          <Logo size={40} />
+          <Logo size={44} className="h-11 w-auto md:h-12" />
         </Link>
         <nav
           aria-label="Seções da página"

@@ -187,3 +187,7 @@ Decididas pelo usuário; ainda **não implementadas**, salvo o item 1:
 1. Foto da professora: serve um link https (ex.: imagem hospedada no próprio site em `public/`), ou querem upload pelo app (Supabase Storage, 1 GB grátis)?
 2. Depoimentos: guardar também a data/forma da autorização do aluno (consentimento LGPD) no cadastro do depoimento?
 3. Os destaques da seção Sobre devem passar a ser editáveis também?
+
+## Logos oficiais
+
+Aguardando da professora os logos oficiais em PNG/SVG com fundo transparente (logo completo e monograma). Hoje eles são recriados em SVG em `src/components/brand/Logo.tsx`; ao recebê-los, trocar o desenho e conferir o favicon.
