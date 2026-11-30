@@ -216,7 +216,7 @@ describe('textos', () => {
       amountCents: 28000,
       dueDate: '2026-11-10',
       referenceMonth: '2026-11-01',
-      businessName: 'Inglês com Bia',
+      businessName: 'Teacher Maju',
     })
     expect(m).toContain('Ana')
     expect(m).toContain('10/11/2026')

@@ -38,13 +38,13 @@ export const STATUS_VISUAL: Record<
   },
   feriado: {
     Icon: Star,
-    cell: 'bg-warning-soft border-warning/25',
-    chip: 'bg-warning-soft text-warning',
+    cell: 'bg-gold-soft border-gold-text/30',
+    chip: 'bg-gold-soft text-gold-text',
   },
   ferias: {
     Icon: Plane,
-    cell: 'bg-lavender border-primary/20',
-    chip: 'bg-lavender text-primary',
+    cell: 'bg-primary/15 border-primary/40',
+    chip: 'bg-primary text-primary-foreground',
   },
   nao_configurado: {
     Icon: Info,

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 
+import { Logo } from '@/components/brand/Logo'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/lib/auth/useAuth'
 
@@ -16,6 +17,28 @@ export function LoadingScreen({ label = 'Carregando…' }: { label?: string }) {
   )
 }
 
+/** Rota pontilhada discreta ao fundo (detalhe de viagem). */
+function TravelRoute() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 400 200"
+      preserveAspectRatio="none"
+      className="pointer-events-none absolute inset-x-0 bottom-0 h-40 w-full text-teal opacity-30"
+    >
+      <path
+        d="M-10 170 C80 60 160 190 240 110 S360 40 410 70"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeDasharray="2 8"
+        strokeLinecap="round"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+  )
+}
+
 /** Cartão centralizado usado pelas telas de login, aviso e erro. */
 export function AuthScreen({
   title,
@@ -27,9 +50,11 @@ export function AuthScreen({
   footer?: ReactNode
 }) {
   return (
-    <main className="flex min-h-svh items-center justify-center bg-background p-4">
-      <div className="w-full max-w-md rounded-xl border bg-card p-6 text-card-foreground shadow-sm">
-        <h1 className="text-2xl font-bold">{title}</h1>
+    <main className="relative flex min-h-svh items-center justify-center overflow-hidden bg-background p-4">
+      <TravelRoute />
+      <div className="relative w-full max-w-md rounded-xl border bg-card p-6 text-card-foreground shadow-sm">
+        <Logo variant="horizontal" size={44} className="mb-5" />
+        <h1 className="font-heading text-2xl font-bold">{title}</h1>
         <div className="mt-3 space-y-4 text-sm leading-relaxed">{children}</div>
         {footer ? <div className="mt-6 border-t pt-4 text-sm">{footer}</div> : null}
       </div>

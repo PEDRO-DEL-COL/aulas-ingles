@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react'
+import { Link } from 'react-router'
 
 import { ViewAsBanner } from '@/components/app/ViewAsBanner'
 import { ViewAsSwitcher } from '@/components/app/ViewAsSwitcher'
 import { Button } from '@/components/ui/button'
-import { brand } from '@/config/brand'
+import { Logo } from '@/components/brand/Logo'
 import { useAuth } from '@/lib/auth/useAuth'
 
 /**
@@ -18,7 +19,9 @@ export function AppShell({ children, nav }: { children: ReactNode; nav?: ReactNo
     <div className="flex min-h-svh flex-col bg-background text-foreground">
       <header className="border-b bg-card">
         <div className="mx-auto flex max-w-5xl items-start justify-between gap-3 px-4 py-3">
-          <span className="min-w-0 truncate pt-2 font-semibold">{brand.name}</span>
+          <Link to="/" className="shrink-0 pt-1" aria-label="Teacher Maju — página inicial">
+            <Logo variant="horizontal" size={36} decorative />
+          </Link>
           <div className="flex shrink-0 flex-col items-end gap-2">
             <div className="flex items-center gap-3">
               <span className="hidden max-w-[16rem] truncate text-sm text-muted-foreground sm:inline">

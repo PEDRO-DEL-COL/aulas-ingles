@@ -5,6 +5,7 @@ import { Link, useLocation } from 'react-router'
 
 import { PublicSiteProvider } from '@/components/landing/PublicSiteProvider'
 import { usePublicSite } from '@/components/landing/usePublicSite'
+import { Logo } from '@/components/brand/Logo'
 import { brand, LEGAL_LAST_UPDATED } from '@/config/brand'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 
@@ -306,7 +307,10 @@ function PrivacidadePage() {
   const updated = dateFmt.format(new Date(`${LEGAL_LAST_UPDATED}T00:00:00Z`))
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-      <header>
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <Link to="/" aria-label="Teacher Maju — página inicial">
+          <Logo variant="horizontal" size={40} decorative />
+        </Link>
         <Link
           to="/"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-primary underline-offset-4 hover:underline"
