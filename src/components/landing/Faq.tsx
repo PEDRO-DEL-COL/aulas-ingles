@@ -18,11 +18,14 @@ export function Faq() {
         </SectionHeading>
         <Reveal className="space-y-3">
           {brand.faq.map((item) => (
-            <details key={item.question} className="group rounded-2xl bg-card shadow-sm">
-              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl p-5 text-lg font-bold [&::-webkit-details-marker]:hidden">
+            <details
+              key={item.question}
+              className="group rounded-2xl bg-card shadow-sm ring-1 ring-border open:ring-2 open:ring-gold"
+            >
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl p-5 text-lg font-bold text-primary [&::-webkit-details-marker]:hidden">
                 {item.question}
                 <ChevronDown
-                  className="size-5 shrink-0 text-primary transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                  className="size-5 shrink-0 text-terracotta-text transition-transform group-open:rotate-180 motion-reduce:transition-none"
                   aria-hidden="true"
                 />
               </summary>

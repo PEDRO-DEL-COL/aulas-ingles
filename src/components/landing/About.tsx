@@ -1,7 +1,7 @@
 import { Award, BriefcaseBusiness, Check, GraduationCap, Languages } from 'lucide-react'
 import { useState } from 'react'
 
-import { Blob, Star } from '@/components/brand/Decor'
+import { Postmark, Stamp } from '@/components/brand/Decor'
 import { Reveal } from '@/components/brand/Reveal'
 import { brand } from '@/config/brand'
 
@@ -33,28 +33,29 @@ export function About() {
       className="scroll-mt-20 py-16 sm:py-24"
     >
       <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 sm:px-6 md:grid-cols-[auto_1fr] md:gap-16">
-        <Reveal className="relative mx-auto size-56 sm:size-72">
-          <Blob className="float-slower absolute inset-0 size-full text-peach" />
-          <Blob className="absolute -inset-3 size-[calc(100%+1.5rem)] rotate-90 text-lavender" />
-          {showPhoto ? (
-            <img
-              src={about.photoUrl ?? undefined}
-              alt={`Foto de ${about.displayName}`}
-              loading="lazy"
-              decoding="async"
-              onError={() => setFailedUrl(about.photoUrl)}
-              className="absolute inset-6 z-10 size-[calc(100%-3rem)] rounded-full bg-card object-cover shadow-sm"
-            />
-          ) : (
-            <div
-              role="img"
-              aria-label={`Foto de ${about.displayName} (em breve)`}
-              className="absolute inset-6 z-10 flex items-center justify-center rounded-full bg-card text-6xl font-extrabold text-primary shadow-sm"
-            >
-              {initials(about.displayName)}
-            </div>
-          )}
-          <Star className="twinkle absolute top-2 right-2 z-20 w-7 text-peach-text/70" />
+        <Reveal className="relative mx-auto w-56 sm:w-72">
+          <div className="relative rotate-2 rounded-md bg-card p-3 pb-10 shadow-md ring-1 ring-border">
+            {showPhoto ? (
+              <img
+                src={about.photoUrl ?? undefined}
+                alt={`Foto de ${about.displayName}`}
+                loading="lazy"
+                decoding="async"
+                onError={() => setFailedUrl(about.photoUrl)}
+                className="aspect-[4/5] w-full rounded-sm bg-card object-cover"
+              />
+            ) : (
+              <div
+                role="img"
+                aria-label={`Foto de ${about.displayName} (em breve)`}
+                className="flex aspect-[4/5] w-full items-center justify-center rounded-sm bg-ocean-soft font-heading text-6xl font-bold text-primary italic"
+              >
+                {initials(about.displayName)}
+              </div>
+            )}
+            <Stamp className="absolute -top-4 -right-4" />
+            <Postmark className="absolute right-6 bottom-1 w-14 text-terracotta/60" />
+          </div>
         </Reveal>
         <div>
           <SectionHeading id="titulo-sobre" eyebrow="Sobre a professora">
@@ -76,9 +77,9 @@ export function About() {
             {about.highlights.map((h) => (
               <li
                 key={h}
-                className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-4 py-1.5 text-sm font-bold text-secondary-foreground"
+                className="inline-flex items-center gap-1.5 rounded-full bg-teal-soft px-4 py-1.5 text-sm font-bold text-teal-text"
               >
-                <Check className="size-4 text-sage-text" aria-hidden="true" />
+                <Check className="size-4 text-teal-text" aria-hidden="true" />
                 {h}
               </li>
             ))}
@@ -90,15 +91,15 @@ export function About() {
       </div>
       {groups.length > 0 ? (
         <div className="mx-auto mt-12 max-w-6xl px-4 sm:px-6">
-          <h3 className="mb-6 text-2xl font-extrabold">Currículo</h3>
+          <h3 className="mb-6 font-heading text-2xl font-bold text-primary">Currículo</h3>
           <div className="grid gap-4 sm:grid-cols-2">
             {groups.map((g) => (
               <Reveal
                 key={g.title}
-                className="rounded-3xl bg-card p-6 shadow-sm ring-1 ring-border"
+                className="rounded-2xl border-t-4 border-t-gold bg-card p-6 shadow-sm ring-1 ring-border"
               >
-                <h4 className="flex items-center gap-2 text-lg font-bold">
-                  <span className="grid size-9 place-items-center rounded-full bg-lavender text-primary">
+                <h4 className="flex items-center gap-2 font-heading text-lg font-bold text-primary">
+                  <span className="grid size-9 place-items-center rounded-full bg-ocean-soft text-primary">
                     <g.icon className="size-5" aria-hidden="true" />
                   </span>
                   {g.title}
@@ -107,7 +108,7 @@ export function About() {
                   {g.items.map((item, i) => (
                     <li key={i} className="flex gap-2">
                       <span
-                        className="mt-2.5 size-1.5 shrink-0 rounded-full bg-peach-text/70"
+                        className="mt-2.5 size-1.5 shrink-0 rounded-full bg-terracotta"
                         aria-hidden="true"
                       />
                       <span>{item}</span>

@@ -1,23 +1,18 @@
-import { Quote, Star } from 'lucide-react'
-
+import { PlaneIcon, Postmark, Stamp } from '@/components/brand/Decor'
 import { Reveal } from '@/components/brand/Reveal'
 import { cn } from '@/lib/utils'
 
 import { SectionHeading } from './SectionHeading'
 import { usePublicSite } from './usePublicSite'
 
-function Stars({ rating }: { rating: number }) {
+function Rating({ rating }: { rating: number }) {
   return (
-    <p className="mt-3 flex items-center gap-0.5">
+    <p className="flex items-center gap-1">
       <span className="sr-only">Nota {rating} de 5</span>
       {[1, 2, 3, 4, 5].map((n) => (
-        <Star
+        <PlaneIcon
           key={n}
-          aria-hidden="true"
-          className={cn(
-            'size-5',
-            n <= rating ? 'fill-peach-text text-peach-text' : 'text-border',
-          )}
+          className={cn('size-5', n <= rating ? 'text-primary' : 'text-border')}
         />
       ))}
     </p>
@@ -31,11 +26,12 @@ export function Testimonials() {
     <section
       id="depoimentos"
       aria-labelledby="titulo-depoimentos"
-      className="scroll-mt-20 bg-lavender/60 py-16 sm:py-24"
+      className="scroll-mt-20"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="airmail-stripe h-1.5" aria-hidden="true" />
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <SectionHeading id="titulo-depoimentos" eyebrow="Depoimentos">
-          Quem estuda comigo
+          Postais de quem estuda comigo
         </SectionHeading>
         <ul className="flex flex-wrap justify-center gap-6">
           {testimonials.map((t, i) => (
@@ -43,20 +39,29 @@ export function Testimonials() {
               as="li"
               key={t.id}
               delay={(i % 6) * 90}
-              className="flex w-full flex-col rounded-3xl bg-card p-6 shadow-sm md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"
+              className="relative flex w-full flex-col rounded-md border border-border bg-card p-6 pt-20 shadow-sm md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] lg:odd:-rotate-1 lg:even:rotate-1"
             >
+              <Stamp className="absolute top-4 right-4" />
+              <Postmark className="absolute top-8 right-12 w-14 text-terracotta/50" />
               {t.placeholder ? (
                 <span className="mb-3 self-start rounded-full bg-warning-soft px-3 py-0.5 text-xs font-bold text-warning">
                   Exemplo — substituir por depoimento real
                 </span>
               ) : null}
-              <Quote className="size-6 text-peach-text" aria-hidden="true" />
-              {t.rating ? <Stars rating={t.rating} /> : null}
-              <blockquote className="mt-2 flex-1 text-lg">{t.text}</blockquote>
-              <p className="mt-4 text-sm">
-                <strong>{t.name}</strong>
+              {t.rating ? (
+                <div>
+                  <Rating rating={t.rating} />
+                </div>
+              ) : null}
+              <blockquote className="mt-3 flex-1 font-heading text-lg italic">
+                {t.text}
+              </blockquote>
+              <p className="mt-5 border-t border-dashed border-border pt-3">
+                <strong className="font-script text-2xl font-bold text-primary">
+                  {t.name}
+                </strong>
                 {t.context ? (
-                  <span className="block text-muted-foreground">{t.context}</span>
+                  <span className="block text-sm text-muted-foreground">{t.context}</span>
                 ) : null}
               </p>
             </Reveal>

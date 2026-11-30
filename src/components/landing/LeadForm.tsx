@@ -1,4 +1,4 @@
-import { CircleAlert, PartyPopper } from 'lucide-react'
+import { CircleAlert, PlaneTakeoff } from 'lucide-react'
 import { useId, useState, type FormEvent, type ReactNode } from 'react'
 import { Link } from 'react-router'
 
@@ -110,10 +110,15 @@ export function LeadForm() {
           {status === 'done' ? (
             <div
               role="status"
-              className="space-y-4 rounded-3xl border bg-card p-6 text-center shadow-sm sm:p-8"
+              className="space-y-4 rounded-2xl border-2 border-dashed border-gold bg-card p-6 text-center shadow-sm sm:p-8"
             >
-              <PartyPopper aria-hidden="true" className="mx-auto size-10 text-primary" />
-              <p className="text-xl font-bold">Recebemos o seu contato!</p>
+              <PlaneTakeoff
+                aria-hidden="true"
+                className="mx-auto size-10 text-terracotta-text"
+              />
+              <p className="font-heading text-2xl font-bold text-primary">
+                Recebemos o seu contato!
+              </p>
               <p className="text-muted-foreground">
                 Obrigada pelo interesse. A professora vai te chamar no WhatsApp em breve
                 para combinar a conversa.
@@ -128,7 +133,7 @@ export function LeadForm() {
             <form
               onSubmit={(e) => void onSubmit(e)}
               noValidate
-              className="relative space-y-4 rounded-3xl border bg-card p-6 shadow-sm sm:p-8"
+              className="relative space-y-4 rounded-2xl border border-t-8 border-border border-t-primary bg-card p-6 shadow-sm sm:p-8"
             >
               <p className="text-muted-foreground">
                 Deixe seu contato e a professora responde pelo WhatsApp. Sem compromisso.

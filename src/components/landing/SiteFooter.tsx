@@ -12,12 +12,13 @@ export function SiteFooter() {
   const { social } = brand
   const { whatsappLink } = usePublicSite()
   return (
-    <footer className="border-t border-border/70 bg-lavender/60">
+    <footer className="bg-muted">
+      <div className="airmail-stripe h-1.5" aria-hidden="true" />
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-start md:justify-between">
         <div>
-          <p className="flex items-center gap-2.5 text-lg font-extrabold">
-            <Logo size={28} decorative />
-            {brand.name}
+          <Logo size={44} />
+          <p className="mt-1 font-script text-2xl text-terracotta-text">
+            {brand.tagline}
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
             © {new Date().getFullYear()} {brand.teacherName}. Todos os direitos

@@ -40,18 +40,20 @@ export function Plans() {
               key={plan.id}
               delay={i * 90}
               className={cn(
-                'relative flex flex-col rounded-3xl border bg-card p-7',
-                plan.highlight && 'border-primary shadow-lg ring-4 ring-lavender',
+                'relative flex flex-col rounded-2xl border bg-card p-7',
+                plan.highlight && 'border-primary shadow-lg ring-4 ring-gold-soft',
               )}
             >
               {plan.highlight ? (
-                <span className="absolute -top-3.5 left-6 rounded-full bg-peach px-3.5 py-1 text-xs font-extrabold text-peach-text">
+                <span className="absolute -top-3.5 left-6 rounded-full bg-gold px-3.5 py-1 text-xs font-extrabold text-foreground">
                   Mais escolhido
                 </span>
               ) : null}
-              <h3 className="text-2xl font-extrabold">{plan.name}</h3>
+              <h3 className="font-heading text-2xl font-bold text-primary">
+                {plan.name}
+              </h3>
               <p className="mt-1 text-muted-foreground">{plan.description}</p>
-              <p className="mt-6 text-4xl font-extrabold">
+              <p className="mt-6 font-heading text-4xl font-bold text-primary">
                 {plan.price === null ? 'A combinar' : formatBRL(plan.price)}
                 {plan.price !== null ? (
                   <span className="text-base font-semibold text-muted-foreground">
@@ -68,7 +70,7 @@ export function Plans() {
                 ].map((perk) => (
                   <li key={perk} className="flex items-start gap-2">
                     <Check
-                      className="mt-0.5 size-4 shrink-0 text-sage-text"
+                      className="mt-0.5 size-4 shrink-0 text-teal-text"
                       aria-hidden="true"
                     />
                     {perk}
@@ -78,7 +80,11 @@ export function Plans() {
               <div className="mt-auto pt-6">
                 <WhatsAppCta
                   variant={plan.highlight ? 'default' : 'outline'}
-                  className="w-full"
+                  className={cn(
+                    'w-full',
+                    plan.highlight &&
+                      'bg-terracotta-text text-white hover:bg-terracotta-text/90',
+                  )}
                 >
                   Quero este plano
                 </WhatsAppCta>
