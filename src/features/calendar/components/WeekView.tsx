@@ -160,7 +160,7 @@ export function WeekView({
 
       <div
         ref={scrollRef}
-        className="max-h-[68vh] overflow-auto rounded-xl border bg-card"
+        className="max-h-[75vh] max-h-[calc(100dvh-9rem)] min-h-96 overflow-auto rounded-xl border bg-card"
       >
         {/* Cabeçalho (desktop) */}
         <div className="sticky top-0 z-20 hidden grid-cols-[3.25rem_repeat(7,minmax(0,1fr))] border-b bg-card md:grid">
@@ -210,7 +210,7 @@ export function WeekView({
             {hours.map((m) => (
               <span
                 key={m}
-                className="absolute right-1.5 -translate-y-1/2 text-[11px] text-muted-foreground"
+                className="absolute right-1.5 -translate-y-1/2 text-xs text-muted-foreground"
                 style={{ top: (m - gridStart) * PX }}
               >
                 {minuteToTime(m)}
@@ -313,7 +313,7 @@ function DayColumn({
           className="absolute inset-0 z-[1] flex items-start justify-center bg-card/50 pt-2"
           style={HATCH_STYLE}
         >
-          <span className="inline-flex items-center gap-1 rounded-md bg-card/90 px-1.5 py-0.5 text-[11px] font-medium shadow-xs">
+          <span className="inline-flex items-center gap-1 rounded-md bg-card/90 px-1.5 py-0.5 text-xs font-medium shadow-xs">
             <ClosedIcon aria-hidden="true" className="size-3" />
             {day ? STATUS_LABEL[day.status].label : ''}
           </span>
@@ -330,7 +330,7 @@ function DayColumn({
           }}
           title={`Bloqueado ${rangeLabel(b.r)}`}
         >
-          <span className="m-0.5 inline-flex items-center gap-1 rounded bg-card/90 px-1 text-[10px] font-medium text-peach-text">
+          <span className="m-0.5 inline-flex items-center gap-1 rounded bg-card/90 px-1 text-xs font-medium text-peach-text">
             <Ban aria-hidden="true" className="size-3" />
             Bloqueio
           </span>
@@ -338,7 +338,7 @@ function DayColumn({
       ))}
       {selRange ? (
         <div
-          className="pointer-events-none absolute inset-x-0.5 z-10 rounded-md border-2 border-primary bg-primary/20 text-[11px] font-semibold text-primary"
+          className="pointer-events-none absolute inset-x-0.5 z-10 rounded-md border-2 border-primary bg-primary/20 text-xs font-semibold text-primary"
           style={{ top: top(selRange[0]), height: top(selRange[1]) - top(selRange[0]) }}
         >
           <span className="px-1">{rangeLabel(selRange)}</span>
@@ -378,7 +378,7 @@ function DayColumn({
             }}
           >
             <span className="block truncate font-semibold">{name}</span>
-            <span className="block truncate text-[11px] opacity-80">{time}</span>
+            <span className="block truncate text-xs opacity-80">{time}</span>
             {h >= 62 ? <TeacherStatusBadge status={l.status} /> : null}
           </button>
         )

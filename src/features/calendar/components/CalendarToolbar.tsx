@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import {
   CalendarClock,
   ChevronLeft,
@@ -6,9 +7,11 @@ import {
   Plus,
   Plane,
   RefreshCw,
+  Settings2,
 } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
+import { Dialog } from '@/components/ui/dialog'
 import { cn } from '@/lib/utils'
 
 import { CALENDAR_VIEWS, periodTitle, type CalendarView } from '../calendarUi'
@@ -19,6 +22,30 @@ const PERIOD_WORD: Record<CalendarView, string> = {
   semana: 'semana',
   dia: 'dia',
 }
+
+const COMPACT_QUERY = '(max-width: 767px), (max-height: 500px)'
+
+/** Celular (<md) ou paisagem baixa: toolbar compacta com o menu "Mais ações". */
+function useCompact(): boolean {
+  const [compact, setCompact] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia(COMPACT_QUERY).matches,
+  )
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return
+    const mql = window.matchMedia(COMPACT_QUERY)
+    const on = () => setCompact(mql.matches)
+    on()
+    mql.addEventListener('change', on)
+    return () => mql.removeEventListener('change', on)
+  }, [])
+  return compact
+}
+
+const SEGMENT_BASE =
+  'inline-flex cursor-pointer items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors peer-checked:bg-card peer-checked:text-primary peer-checked:shadow-xs peer-focus-visible:ring-[3px] peer-focus-visible:ring-ring/60'
 
 export function CalendarToolbar({
   view,
@@ -52,6 +79,16 @@ export function CalendarToolbar({
   onGenerate: () => void
   onNewLesson: () => void
 }) {
+  const compact = useCompact()
+  const [moreOpen, setMoreOpen] = useState(false)
+  const choose = (fn: () => void) => () => {
+    setMoreOpen(false)
+    fn()
+  }
+  const segH = compact ? 'h-10' : 'h-8'
+  const arrow = compact ? 'size-10' : 'size-9'
+  const showDetail = view === 'mes' && monthDetail && onMonthDetail
+
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
@@ -67,13 +104,18 @@ export function CalendarToolbar({
           {refreshing ? <span className="sr-only">Atualizando…</span> : null}
         </h1>
         <div className="flex items-center gap-1">
-          <Button variant="outline" size="sm" onClick={onToday}>
+          <Button
+            variant="outline"
+            size="sm"
+            className={compact ? 'h-10 px-4' : undefined}
+            onClick={onToday}
+          >
             Hoje
           </Button>
           <Button
             variant="outline"
             size="icon"
-            className="size-9"
+            className={arrow}
             aria-label={`Anterior (${PERIOD_WORD[view]})`}
             onClick={() => onShift(-1)}
           >
@@ -82,7 +124,7 @@ export function CalendarToolbar({
           <Button
             variant="outline"
             size="icon"
-            className="size-9"
+            className={arrow}
             aria-label={`Próximo (${PERIOD_WORD[view]})`}
             onClick={() => onShift(1)}
           >
@@ -104,19 +146,11 @@ export function CalendarToolbar({
                 onChange={() => onView(v.value)}
                 className="peer sr-only"
               />
-              <span
-                className={cn(
-                  'inline-flex h-8 cursor-pointer items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors',
-                  'peer-checked:bg-card peer-checked:text-primary peer-checked:shadow-xs',
-                  'peer-focus-visible:ring-[3px] peer-focus-visible:ring-ring/60',
-                )}
-              >
-                {v.label}
-              </span>
+              <span className={cn(SEGMENT_BASE, segH)}>{v.label}</span>
             </label>
           ))}
         </fieldset>
-        {view === 'mes' && monthDetail && onMonthDetail ? (
+        {!compact && showDetail ? (
           <fieldset
             role="radiogroup"
             className="inline-flex rounded-lg border bg-muted/50 p-0.5"
@@ -132,55 +166,151 @@ export function CalendarToolbar({
                   onChange={() => onMonthDetail(m.value)}
                   className="peer sr-only"
                 />
-                <span
-                  className={cn(
-                    'inline-flex h-8 cursor-pointer items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors',
-                    'peer-checked:bg-card peer-checked:text-primary peer-checked:shadow-xs',
-                    'peer-focus-visible:ring-[3px] peer-focus-visible:ring-ring/60',
-                  )}
-                >
-                  {m.label}
-                </span>
+                <span className={cn(SEGMENT_BASE, segH)}>{m.label}</span>
               </label>
             ))}
           </fieldset>
         ) : null}
-        <label className="flex items-center gap-1.5 text-sm">
-          <span className="sr-only sm:not-sr-only sm:text-muted-foreground">Ir para</span>
-          <input
-            type="date"
-            value={date}
-            aria-label="Ir para a data"
-            onChange={(e) => {
-              if (e.target.value) onDate(e.target.value)
-            }}
-            className="h-9 rounded-md border border-input bg-background px-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
-          />
-        </label>
+        {!compact ? (
+          <label className="flex items-center gap-1.5 text-sm">
+            <span className="sr-only sm:not-sr-only sm:text-muted-foreground">
+              Ir para
+            </span>
+            <input
+              type="date"
+              value={date}
+              aria-label="Ir para a data"
+              onChange={(e) => {
+                if (e.target.value) onDate(e.target.value)
+              }}
+              className="h-9 rounded-md border border-input bg-background px-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            />
+          </label>
+        ) : (
+          <div className="ml-auto flex items-center gap-2">
+            <Button className="h-10" size="sm" onClick={onNewLesson}>
+              <Plus aria-hidden="true" />
+              Nova aula
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              className="h-10"
+              aria-haspopup="dialog"
+              onClick={() => setMoreOpen(true)}
+            >
+              <Settings2 aria-hidden="true" />
+              Mais ações
+            </Button>
+          </div>
+        )}
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        <Button size="sm" onClick={onNewLesson}>
-          <Plus aria-hidden="true" />
-          Nova aula
-        </Button>
-        <Button variant="secondary" size="sm" onClick={onPattern}>
-          <CalendarClock aria-hidden="true" />
-          Horário padrão
-        </Button>
-        <Button variant="secondary" size="sm" onClick={onHolidays}>
-          <PartyPopper aria-hidden="true" />
-          Feriados
-        </Button>
-        <Button variant="secondary" size="sm" onClick={onVacation}>
-          <Plane aria-hidden="true" />
-          Férias
-        </Button>
-        <Button variant="secondary" size="sm" onClick={onGenerate}>
-          <RefreshCw aria-hidden="true" />
-          Gerar aulas
-        </Button>
-      </div>
+      {!compact ? (
+        <div className="flex flex-wrap gap-2">
+          <Button size="sm" onClick={onNewLesson}>
+            <Plus aria-hidden="true" />
+            Nova aula
+          </Button>
+          <Button variant="secondary" size="sm" onClick={onPattern}>
+            <CalendarClock aria-hidden="true" />
+            Horário padrão
+          </Button>
+          <Button variant="secondary" size="sm" onClick={onHolidays}>
+            <PartyPopper aria-hidden="true" />
+            Feriados
+          </Button>
+          <Button variant="secondary" size="sm" onClick={onVacation}>
+            <Plane aria-hidden="true" />
+            Férias
+          </Button>
+          <Button variant="secondary" size="sm" onClick={onGenerate}>
+            <RefreshCw aria-hidden="true" />
+            Gerar aulas
+          </Button>
+        </div>
+      ) : (
+        <Dialog open={moreOpen} onClose={() => setMoreOpen(false)} title="Mais ações">
+          <div className="flex flex-col gap-2">
+            <Button
+              variant="secondary"
+              className="h-11 justify-start"
+              onClick={choose(onPattern)}
+            >
+              <CalendarClock aria-hidden="true" />
+              Horário padrão
+            </Button>
+            <Button
+              variant="secondary"
+              className="h-11 justify-start"
+              onClick={choose(onHolidays)}
+            >
+              <PartyPopper aria-hidden="true" />
+              Feriados
+            </Button>
+            <Button
+              variant="secondary"
+              className="h-11 justify-start"
+              onClick={choose(onVacation)}
+            >
+              <Plane aria-hidden="true" />
+              Férias
+            </Button>
+            <Button
+              variant="secondary"
+              className="h-11 justify-start"
+              onClick={choose(onGenerate)}
+            >
+              <RefreshCw aria-hidden="true" />
+              Gerar aulas
+            </Button>
+            <label className="flex items-center justify-between gap-3 text-sm">
+              <span className="text-muted-foreground">Ir para</span>
+              <input
+                type="date"
+                value={date}
+                aria-label="Ir para a data"
+                onChange={(e) => {
+                  if (e.target.value) {
+                    setMoreOpen(false)
+                    onDate(e.target.value)
+                  }
+                }}
+                className="h-11 rounded-md border border-input bg-background px-2 text-sm"
+              />
+            </label>
+            {showDetail ? (
+              <fieldset
+                role="radiogroup"
+                className="flex items-center justify-between gap-3"
+              >
+                <legend className="sr-only">Detalhe do mês</legend>
+                <span aria-hidden="true" className="text-sm text-muted-foreground">
+                  Detalhe do mês
+                </span>
+                <div className="inline-flex rounded-lg border bg-muted/50 p-0.5">
+                  {MONTH_DETAIL_MODES.map((m) => (
+                    <label key={m.value} className="relative">
+                      <input
+                        type="radio"
+                        name="detalhe-mes-menu"
+                        value={m.value}
+                        checked={monthDetail === m.value}
+                        onChange={() => onMonthDetail(m.value)}
+                        className="peer sr-only"
+                      />
+                      <span className={cn(SEGMENT_BASE, 'h-10')}>{m.label}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            ) : null}
+            <Button variant="outline" className="h-11" onClick={() => setMoreOpen(false)}>
+              Fechar
+            </Button>
+          </div>
+        </Dialog>
+      )}
     </div>
   )
 }

@@ -247,16 +247,16 @@ export function MonthView({
                     key={key}
                     role="gridcell"
                     data-cell={key}
-                    className="border-t border-l p-0.5 first:border-l-0 md:p-1"
+                    className="min-w-0 border-t border-l p-px first:border-l-0 sm:p-0.5 md:p-1"
                   >
                     <div
                       // O clique no espaço livre da célula também abre o dia (o botão do dia
                       // continua sendo o alvo de teclado); as aulas param a propagação.
                       onClick={detailed ? () => openDay(key, inMonth) : undefined}
                       className={cn(
-                        'flex min-h-16 w-full flex-col items-start gap-0.5 rounded-lg border p-1 text-left md:min-h-24 md:p-1.5',
+                        'flex min-h-16 w-full flex-col items-start gap-0.5 rounded-lg border p-1 text-left md:max-h-40 md:min-h-24 md:p-1.5',
                         detailed &&
-                          'cursor-pointer focus-within:ring-[3px] focus-within:ring-ring/60 md:min-h-32',
+                          'cursor-pointer focus-within:ring-[3px] focus-within:ring-ring/60 md:max-h-48 md:min-h-32',
                         !detailed && 'p-0',
                         cell,
                         !inMonth && 'opacity-45',
@@ -305,7 +305,7 @@ export function MonthView({
                         {!detailed ? (
                           <span
                             aria-hidden="true"
-                            className="flex items-center gap-1 text-[10px] leading-tight font-medium md:text-xs"
+                            className="flex items-center gap-1 text-xs leading-tight font-medium md:text-xs"
                           >
                             <Icon className="size-3 shrink-0" />
                             <span className="hidden md:inline">
@@ -316,7 +316,7 @@ export function MonthView({
                         {!detailed && lessons > 0 ? (
                           <span
                             aria-hidden="true"
-                            className="mt-auto rounded-full bg-primary/10 px-1.5 text-[10px] font-semibold text-primary md:text-xs"
+                            className="mt-auto rounded-full bg-primary/10 px-1.5 text-xs font-semibold text-primary md:text-xs"
                           >
                             <span className="md:hidden">{lessons}</span>
                             <span className="hidden md:inline">
@@ -326,7 +326,7 @@ export function MonthView({
                         ) : null}
                       </button>
                       {detailed && lessons > 0 ? (
-                        <div className="flex w-full min-w-0 flex-col gap-0.5 text-[11px] leading-tight">
+                        <div className="flex w-full min-w-0 flex-col gap-0.5 text-xs leading-tight">
                           {visible.map((l) => (
                             <LessonButton
                               key={l.id}

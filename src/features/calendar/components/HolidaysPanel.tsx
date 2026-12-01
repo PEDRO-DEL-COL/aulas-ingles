@@ -353,25 +353,36 @@ function HolidaysBody({
             const d = longDate(h.dateKey)
             const id = `fer-${h.dateKey}`
             return (
-              <li key={h.dateKey} className="flex items-start gap-3 p-3">
-                <input
-                  id={id}
-                  type="checkbox"
-                  className="mt-1 size-4 shrink-0 accent-primary"
-                  checked={!existing && effective.has(h.dateKey)}
-                  disabled={Boolean(existing)}
-                  onChange={() => toggle(h.dateKey)}
-                />
-                <label htmlFor={id} className="min-w-0 flex-1 text-sm">
-                  <span className="block font-medium">{h.name}</span>
-                  <span className="block text-muted-foreground">
-                    {d.text} · {d.weekday}
+              <li key={h.dateKey}>
+                <label
+                  htmlFor={id}
+                  className="flex min-h-11 cursor-pointer items-start gap-3 p-3"
+                >
+                  <input
+                    id={id}
+                    type="checkbox"
+                    className="mt-0.5 size-5 shrink-0 accent-primary"
+                    checked={!existing && effective.has(h.dateKey)}
+                    disabled={Boolean(existing)}
+                    onChange={() => toggle(h.dateKey)}
+                  />
+                  <span className="min-w-0 flex-1 text-sm break-words">
+                    <span className="block font-medium">{h.name}</span>
+                    <span className="block text-muted-foreground">
+                      {d.text} · {d.weekday}
+                    </span>
+                    {h.optional || existing ? (
+                      <span className="mt-1 flex flex-wrap gap-1 sm:hidden">
+                        {h.optional ? <Badge tone="warning">facultativo</Badge> : null}
+                        {existing ? <Badge tone="success">já bloqueado</Badge> : null}
+                      </span>
+                    ) : null}
+                  </span>
+                  <span className="hidden shrink-0 flex-wrap justify-end gap-1 sm:flex">
+                    {h.optional ? <Badge tone="warning">facultativo</Badge> : null}
+                    {existing ? <Badge tone="success">já bloqueado</Badge> : null}
                   </span>
                 </label>
-                <div className="flex flex-wrap justify-end gap-1">
-                  {h.optional ? <Badge tone="warning">facultativo</Badge> : null}
-                  {existing ? <Badge tone="success">já bloqueado</Badge> : null}
-                </div>
               </li>
             )
           })}
