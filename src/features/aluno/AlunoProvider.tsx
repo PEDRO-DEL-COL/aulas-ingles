@@ -1,6 +1,7 @@
-import { Eye, Search } from 'lucide-react'
+import { Search } from 'lucide-react'
 import { useMemo, useState, type ReactNode } from 'react'
 
+import { usePreviewStudentName } from '@/components/app/useAppLayout'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/field'
@@ -69,12 +70,7 @@ function AlunoLoader({
   if (value)
     return (
       <AlunoContext.Provider value={value}>
-        {readOnly ? (
-          <PreviewBanner
-            name={value.student.full_name}
-            onChange={() => setPreviewStudentId(null)}
-          />
-        ) : null}
+        <PreviewNameSync name={readOnly ? value.student.full_name : null} />
         {children}
       </AlunoContext.Provider>
     )
@@ -102,23 +98,10 @@ function AlunoLoader({
   )
 }
 
-function PreviewBanner({ name, onChange }: { name: string; onChange: () => void }) {
-  return (
-    <div
-      role="status"
-      className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-primary/30 bg-primary/10 px-3 py-2 text-sm"
-    >
-      <p className="flex items-center gap-2">
-        <Eye aria-hidden="true" className="size-4 shrink-0 text-primary" />
-        <span>
-          Pré-visualizando a área de <strong>{name}</strong> · somente leitura
-        </span>
-      </p>
-      <Button variant="outline" size="sm" onClick={onChange}>
-        Trocar aluno
-      </Button>
-    </div>
-  )
+/** O banner único de pré-visualização fica no AppShell; aqui só informamos o nome do aluno. */
+function PreviewNameSync({ name }: { name: string | null }) {
+  usePreviewStudentName(name)
+  return null
 }
 
 function StudentPicker() {

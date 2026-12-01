@@ -10,6 +10,7 @@ import { ErrorState } from '@/features/shared/components/StateViews'
 import { dayKey } from '@/features/shared/datetime'
 import { friendlyError } from '@/features/shared/errors'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
+import { useWideLayout } from '@/components/app/useAppLayout'
 
 import { cancelLessonsByTeacher } from '@/features/calendar/api'
 import {
@@ -62,6 +63,7 @@ const EMPTY_AVAILABILITY = { patterns: [], slots: [], exceptions: [], blocked: [
 
 export default function Calendario() {
   useDocumentTitle('Calendário')
+  useWideLayout()
   const profileTz = useTimezone()
   const [search, setSearch] = useSearchParams()
   const [mobile] = useState(

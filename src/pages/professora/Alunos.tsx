@@ -1,4 +1,5 @@
 import { FileSpreadsheet, Plus, UserCheck } from 'lucide-react'
+import { useWideLayout } from '@/components/app/useAppLayout'
 import { useState } from 'react'
 import { Link } from 'react-router'
 
@@ -23,6 +24,7 @@ const STATUS_LABEL: Record<StudentRecord['status'], string> = {
 
 export default function Alunos() {
   useDocumentTitle('Alunos')
+  useWideLayout()
   const students = useQuery('prof-alunos', listStudents)
   const [search, setSearch] = useState('')
   const [status, setStatus] = useState<StatusFilter>('ativo')

@@ -1,6 +1,8 @@
 import { ArrowLeft } from 'lucide-react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 
+import { useWideLayout } from '@/components/app/useAppLayout'
+import { cn } from '@/lib/utils'
 import { Skeleton } from '@/components/ui/skeleton'
 import { getStudent, listActivePlans } from '@/features/professora/api'
 import { GuardianPayerSection } from '@/features/professora/components/GuardianPayerSection'
@@ -31,6 +33,7 @@ export default function AlunoFicha() {
   const timezone = useTimezone()
   const [params] = useSearchParams()
   const leadId = id ? null : params.get('lead')
+  useWideLayout()
   useDocumentTitle(id ? 'Ficha do aluno' : 'Novo aluno')
 
   const plans = useQuery('prof-planos', listActivePlans)
@@ -50,7 +53,7 @@ export default function AlunoFicha() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className={cn('space-y-4', !id && 'max-w-3xl')}>
       {BACK}
       <h1 className="text-2xl font-bold">
         {id ? (student.data?.full_name ?? 'Ficha do aluno') : 'Novo aluno'}

@@ -1,4 +1,5 @@
 import { Ban, CalendarPlus, MessageCircle, Plus, Undo2, CircleCheck } from 'lucide-react'
+import { useWideLayout } from '@/components/app/useAppLayout'
 import { useState, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router'
 
@@ -68,6 +69,7 @@ function sumCents(list: readonly InvoiceAdmin[]): number {
 
 export default function Financeiro() {
   useDocumentTitle('Financeiro')
+  useWideLayout()
   const [params] = useSearchParams()
   const presetStudent = params.get('aluno') ?? ''
 
