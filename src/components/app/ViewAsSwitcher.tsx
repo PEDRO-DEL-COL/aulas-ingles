@@ -48,7 +48,7 @@ export function ViewAsSwitcher({ className }: { className?: string }) {
       role="radiogroup"
       aria-label="Ver como"
       className={cn(
-        'relative grid w-[14.5rem] grid-cols-3 rounded-full border bg-lavender p-0.5 text-xs font-medium',
+        'relative grid w-full min-w-0 grid-cols-3 rounded-full border bg-lavender p-0.5 text-xs font-medium',
         className,
       )}
     >
@@ -72,7 +72,7 @@ export function ViewAsSwitcher({ className }: { className?: string }) {
             onClick={() => choose(o.value)}
             onKeyDown={onKeyDown}
             className={cn(
-              'relative z-10 truncate rounded-full px-1 py-1 transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none',
+              'relative z-10 min-h-10 truncate rounded-full px-1 py-1 transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none md:min-h-0',
               checked
                 ? 'text-primary-foreground'
                 : 'text-muted-foreground hover:text-foreground',

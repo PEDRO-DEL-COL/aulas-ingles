@@ -44,17 +44,19 @@ export function Dialog({
         if (dismissible && e.target === e.currentTarget) onClose()
       }}
       className={cn(
-        'm-auto w-[calc(100%-2rem)] max-w-md rounded-xl border bg-card p-0 text-card-foreground shadow-lg backdrop:bg-foreground/50',
+        'm-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-1.5rem)] max-w-md overflow-hidden rounded-xl border bg-card p-0 text-card-foreground shadow-lg backdrop:bg-foreground/50 open:flex open:flex-col',
         className,
       )}
     >
       {open ? (
-        <div className="flex flex-col gap-4 p-5">
-          <h2 id={titleId} className="text-lg font-semibold">
+        <>
+          <h2 id={titleId} className="shrink-0 border-b px-5 py-4 text-lg font-semibold">
             {title}
           </h2>
-          {children}
-        </div>
+          <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-5">
+            {children}
+          </div>
+        </>
       ) : null}
     </dialog>
   )

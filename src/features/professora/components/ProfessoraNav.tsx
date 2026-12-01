@@ -6,9 +6,19 @@ import { AreaNav, type AreaNavItem } from '@/components/app/AreaNav'
 // a Administração ficam em "Mais".
 const items: AreaNavItem[] = [
   { to: '/app/professora', label: 'Hoje', end: true, icon: House },
-  { to: '/app/professora/calendario', label: 'Calendário', icon: CalendarDays },
+  {
+    to: '/app/professora/calendario',
+    label: 'Calendário',
+    shortLabel: 'Agenda',
+    icon: CalendarDays,
+  },
   { to: '/app/professora/alunos', label: 'Alunos', icon: Users },
-  { to: '/app/professora/financeiro', label: 'Financeiro', icon: Wallet },
+  {
+    to: '/app/professora/financeiro',
+    label: 'Financeiro',
+    shortLabel: 'Caixa',
+    icon: Wallet,
+  },
   { to: '/app/professora/mais', label: 'Mais', icon: Ellipsis },
 ]
 

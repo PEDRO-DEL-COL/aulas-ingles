@@ -116,6 +116,16 @@
   --destructive-foreground: #ffffff;
 }
 
+/* Paisagem baixa (celular deitado): `short:` compacta cabeçalho e troca a barra inferior pela nav sob o cabeçalho. */
+@custom-variant short (@media (max-height: 500px));
+
+/* Link de texto com alvo de toque de pelo menos 40px (mantém o visual de link; combine com as cores/sublinhado do contexto). */
+@utility tap-link {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+}
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 6px);
   --radius-md: calc(var(--radius) - 4px);
