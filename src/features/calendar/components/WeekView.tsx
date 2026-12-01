@@ -367,7 +367,7 @@ function DayColumn({
             onClick={() => onSelectLesson(l)}
             aria-label={`Aula de ${name}, ${time}, ${l.duration_minutes} minutos. Abrir ações`}
             className={cn(
-              'absolute z-10 overflow-hidden rounded-md border px-1.5 py-0.5 text-left text-xs shadow-xs outline-none hover:brightness-95 focus-visible:ring-[3px] focus-visible:ring-ring/60',
+              'absolute z-10 min-h-10 overflow-hidden rounded-md border px-1.5 py-0.5 text-left text-xs shadow-xs outline-none hover:brightness-95 focus-visible:ring-[3px] focus-visible:ring-ring/60 md:min-h-0',
               CARD_TONE[l.status] ?? 'border-primary/40 bg-lavender text-foreground',
             )}
             style={{

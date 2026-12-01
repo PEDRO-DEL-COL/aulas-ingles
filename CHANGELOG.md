@@ -6,6 +6,20 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ## [Não publicado]
 
+## [0.24.1] - 2026-11-30
+
+### Corrigido
+- Revisão completa de responsividade e boas práticas em todas as telas, de 320px a 1920px e em celular deitado (auditoria no navegador com dados reais).
+- Cabeçalho das áreas logadas não estoura mais no celular: o "Ver como" do admin ganhou linha própria, e o nome, o "Perfil" e o "Sair" ficam sempre visíveis.
+- Nav inferior do aluno com 5 itens (o Perfil foi para o cabeçalho); rótulos curtos de 12px nas três áreas; safe-area do iOS.
+- Alvos de toque de pelo menos 40px no celular: botões `sm`/`icon`, o novo utilitário `tap-link` para links de texto, checkboxes e chips do calendário.
+- Landing: menu de seções abaixo de 1024px, botão flutuante do WhatsApp que some perto do topo, dos CTAs e do rodapé, botões longos que quebram linha e container consistente.
+- Calendário: toolbar compacta no celular com o menu "Mais ações", Feriados sem rolagem lateral, textos de 12px e área maior na visão Semana.
+- Diálogos cabem na tela (altura máxima em dvh, título fixo e conteúdo rolável).
+- Banner único de pré-visualização no "Ver como".
+- Alunos e Financeiro sem estouro em 320px; páginas largas (Calendário, Financeiro, Alunos, Ficha) usam até 1280px em telas grandes; o restante usa 1152px.
+- Paisagem baixa: cabeçalho compacto e nav horizontal no lugar da barra inferior.
+
 ## [0.24.0] - 2026-11-30
 
 Repaginação visual completa com a identidade **Teacher Maju**.

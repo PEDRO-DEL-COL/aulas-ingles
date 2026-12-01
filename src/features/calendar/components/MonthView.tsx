@@ -249,6 +249,8 @@ export function MonthView({
                     data-cell={key}
                     className="min-w-0 border-t border-l p-px first:border-l-0 sm:p-0.5 md:p-1"
                   >
+                    {/* Mobile: célula com ~35px de largura em 320px (7 colunas, inevitável);
+                        a altura (min-h-16 = 64px) garante alvo de toque >= 44px. */}
                     <div
                       // O clique no espaço livre da célula também abre o dia (o botão do dia
                       // continua sendo o alvo de teclado); as aulas param a propagação.

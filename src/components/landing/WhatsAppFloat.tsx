@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react'
 
 import { usePublicSite } from './usePublicSite'
 
-/** Áreas em que o botão flutuante atrapalharia (CTAs e rodapé). */
-const SELECTORS = ['#aula-experimental', '#cta-final', 'footer']
+/** Áreas em que o botão flutuante atrapalharia (hero com o CTA, CTAs e rodapé). */
+const SELECTORS = ['#hero', '#aula-experimental', '#cta-final', 'footer']
 
 export function WhatsAppFloat() {
   const link = usePublicSite().whatsappLink

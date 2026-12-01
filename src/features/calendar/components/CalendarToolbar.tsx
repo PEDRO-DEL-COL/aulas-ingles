@@ -280,17 +280,14 @@ export function CalendarToolbar({
               />
             </label>
             {showDetail ? (
-              <fieldset
-                role="radiogroup"
-                className="flex items-center justify-between gap-3"
-              >
+              <fieldset role="radiogroup" className="flex flex-col gap-2">
                 <legend className="sr-only">Detalhe do mês</legend>
                 <span aria-hidden="true" className="text-sm text-muted-foreground">
                   Detalhe do mês
                 </span>
-                <div className="inline-flex rounded-lg border bg-muted/50 p-0.5">
+                <div className="grid w-full grid-cols-2 rounded-lg border bg-muted/50 p-0.5">
                   {MONTH_DETAIL_MODES.map((m) => (
-                    <label key={m.value} className="relative">
+                    <label key={m.value} className="relative min-w-0">
                       <input
                         type="radio"
                         name="detalhe-mes-menu"
@@ -299,7 +296,14 @@ export function CalendarToolbar({
                         onChange={() => onMonthDetail(m.value)}
                         className="peer sr-only"
                       />
-                      <span className={cn(SEGMENT_BASE, 'h-10')}>{m.label}</span>
+                      <span
+                        className={cn(
+                          SEGMENT_BASE,
+                          'h-10 w-full justify-center px-2 text-center',
+                        )}
+                      >
+                        {m.label}
+                      </span>
                     </label>
                   ))}
                 </div>

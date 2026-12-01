@@ -96,19 +96,20 @@ export default function Alunos() {
       ) : (
         <ul className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((s) => (
-            <li key={s.id}>
+            <li key={s.id} className="min-w-0">
               <Link
                 to={`/app/professora/alunos/${s.id}`}
-                className="flex items-center justify-between gap-3 rounded-xl border bg-card p-3 shadow-sm outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                className="flex min-w-0 items-center justify-between gap-3 rounded-xl border bg-card p-3 shadow-sm outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
                 <span className="min-w-0">
                   <span className="block truncate font-semibold">{s.full_name}</span>
-                  <span className="block truncate text-sm text-muted-foreground">
+                  <span className="block truncate text-sm break-all text-muted-foreground">
                     {s.email}
                   </span>
                 </span>
-                <span className="flex shrink-0 flex-col items-end gap-1">
+                <span className="flex max-w-[45%] shrink-0 flex-col items-end gap-1">
                   <Badge
+                    className="flex-wrap"
                     tone={
                       s.status === 'ativo'
                         ? 'success'

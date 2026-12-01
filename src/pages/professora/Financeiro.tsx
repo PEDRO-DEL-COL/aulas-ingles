@@ -146,9 +146,9 @@ export default function Financeiro() {
 
   return (
     <div className="space-y-4">
-      <header className="flex items-center justify-between gap-3">
+      <header className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">Financeiro</h1>
-        <div className="flex flex-wrap justify-end gap-2">
+        <div className="grid w-full gap-2 sm:flex sm:w-auto sm:flex-wrap sm:justify-end">
           <Button variant="outline" onClick={() => setBatchOpen(true)}>
             <CalendarPlus aria-hidden="true" />
             Gerar mensalidades do mês

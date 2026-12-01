@@ -358,14 +358,21 @@ function HolidaysBody({
                   htmlFor={id}
                   className="flex min-h-11 cursor-pointer items-start gap-3 p-3"
                 >
-                  <input
-                    id={id}
-                    type="checkbox"
-                    className="mt-0.5 size-5 shrink-0 accent-primary"
-                    checked={!existing && effective.has(h.dateKey)}
-                    disabled={Boolean(existing)}
-                    onChange={() => toggle(h.dateKey)}
-                  />
+                  {/* O input ocupa 40x40 (alvo real); o quadrado visível é desenhado por cima. */}
+                  <span className="relative -m-2.5 size-10 shrink-0">
+                    <input
+                      id={id}
+                      type="checkbox"
+                      className="peer absolute inset-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
+                      checked={!existing && effective.has(h.dateKey)}
+                      disabled={Boolean(existing)}
+                      onChange={() => toggle(h.dateKey)}
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-2.5 rounded border-2 border-input bg-background peer-checked:border-primary peer-checked:bg-primary peer-focus-visible:ring-[3px] peer-focus-visible:ring-ring/60 peer-disabled:opacity-50 peer-checked:after:absolute peer-checked:after:top-px peer-checked:after:left-[3px] peer-checked:after:h-2 peer-checked:after:w-1 peer-checked:after:rotate-45 peer-checked:after:border-r-2 peer-checked:after:border-b-2 peer-checked:after:border-primary-foreground"
+                    />
+                  </span>
                   <span className="min-w-0 flex-1 text-sm break-words">
                     <span className="block font-medium">{h.name}</span>
                     <span className="block text-muted-foreground">

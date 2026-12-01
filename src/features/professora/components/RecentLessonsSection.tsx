@@ -34,7 +34,7 @@ export function RecentLessonsSection({
             <li key={l.id}>
               <Link
                 to={`/app/professora/aulas/${l.id}`}
-                className="flex items-center justify-between gap-2 py-2 text-sm outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                className="flex min-h-10 items-center justify-between gap-2 py-2 text-sm outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
                 <span>{formatDateTime(l.starts_at, timezone)}</span>
                 <TeacherStatusBadge status={l.status} />

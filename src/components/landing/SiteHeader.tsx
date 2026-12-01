@@ -33,7 +33,7 @@ export function SiteHeader() {
       }
     }
     // Fecha ao ampliar a tela até o breakpoint do menu desktop.
-    const mq = window.matchMedia('(min-width: 768px)')
+    const mq = window.matchMedia('(min-width: 1024px)')
     function onChange() {
       if (mq.matches) setOpen(false)
     }
@@ -52,12 +52,12 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-border/70 bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center rounded-md">
-          <Logo size={44} className="h-11 w-auto md:h-12" />
+        <Link to="/" className="flex min-w-0 items-center rounded-md">
+          <Logo size={40} className="h-10 w-auto sm:h-11 lg:h-12" />
         </Link>
         <nav
           aria-label="Seções da página"
-          className="hidden items-center gap-6 text-sm font-semibold md:flex"
+          className="hidden items-center gap-6 text-sm font-semibold lg:flex"
         >
           {links.map((l) => (
             <a key={l.href} href={l.href} className="hover:text-primary hover:underline">
@@ -65,15 +65,15 @@ export function SiteHeader() {
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <Button
             asChild
             variant="ghost"
-            className="h-11 rounded-full px-4 font-bold md:h-10"
+            className="h-11 shrink-0 rounded-full px-3 font-bold sm:px-4 lg:h-10"
           >
             <Link to="/login">Entrar</Link>
           </Button>
-          <WhatsAppCta size="sm" className="hidden h-10 px-4 text-sm sm:inline-flex">
+          <WhatsAppCta size="sm" className="hidden h-10 px-4 text-sm lg:inline-flex">
             Fale comigo
           </WhatsAppCta>
           <Button
@@ -83,7 +83,7 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls={panelId}
             onClick={() => setOpen((v) => !v)}
-            className="h-11 rounded-full px-4 font-bold md:hidden"
+            className="h-11 shrink-0 rounded-full px-3 font-bold sm:px-4 lg:hidden"
           >
             {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
             Menu
@@ -94,7 +94,7 @@ export function SiteHeader() {
         id={panelId}
         ref={panelRef}
         hidden={!open}
-        className="border-t border-border/70 bg-background md:hidden"
+        className="border-t border-border/70 bg-background lg:hidden"
       >
         <nav
           aria-label="Seções da página (menu)"

@@ -6,6 +6,7 @@ import { WhatsAppCta } from './WhatsAppCta'
 export function Hero() {
   return (
     <section
+      id="hero"
       aria-labelledby="titulo-hero"
       className="relative overflow-hidden bg-background"
     >
