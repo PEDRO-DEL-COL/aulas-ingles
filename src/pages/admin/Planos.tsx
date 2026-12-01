@@ -167,7 +167,7 @@ function BenefitsPicker({
                   <Button
                     type="button"
                     variant="outline"
-                    className="h-8 px-2"
+                    className="h-10 px-2 md:h-8"
                     disabled={i === 0}
                     aria-label={`Subir "${label}"`}
                     onClick={() => onChange(moveItem(chosen, i, -1))}
@@ -177,7 +177,7 @@ function BenefitsPicker({
                   <Button
                     type="button"
                     variant="outline"
-                    className="h-8 px-2"
+                    className="h-10 px-2 md:h-8"
                     disabled={i === chosen.length - 1}
                     aria-label={`Descer "${label}"`}
                     onClick={() => onChange(moveItem(chosen, i, 1))}
@@ -319,7 +319,7 @@ function BenefitsCatalog({
                     <span className="flex gap-2">
                       <Button
                         variant="outline"
-                        className="h-8"
+                        className="h-10 md:h-8"
                         onClick={() => {
                           setError(null)
                           setEditing({ id: b.id, label: b.label })
@@ -329,7 +329,7 @@ function BenefitsCatalog({
                       </Button>
                       <Button
                         variant="outline"
-                        className="h-8"
+                        className="h-10 md:h-8"
                         onClick={() => {
                           setError(null)
                           setDeleting(b)

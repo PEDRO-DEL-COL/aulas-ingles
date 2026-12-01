@@ -91,7 +91,7 @@ function Back() {
   return (
     <Link
       to="/app/aluno/financeiro"
-      className="inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
+      className="tap-link gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
     >
       <ArrowLeft aria-hidden="true" className="size-4" /> Financeiro
     </Link>

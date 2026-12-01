@@ -41,11 +41,13 @@ export function NextLessonCard({ lesson }: { lesson: Lesson }) {
       <p className="text-xl leading-snug font-bold first-letter:uppercase">
         {formatDateTimeLong(lesson.starts_at, timezone)}
       </p>
-      <p className="flex items-center gap-2 text-sm text-muted-foreground">
-        <Clock aria-hidden="true" className="size-4" />
-        {countdown.started ? 'Em andamento' : `Começa em ${formatCountdown(countdown)}`}
-        {' · '}
-        {lesson.duration_minutes} min
+      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+        <Clock aria-hidden="true" className="size-4 shrink-0" />
+        <span className="whitespace-nowrap">
+          {countdown.started ? 'Em andamento' : `Começa em ${formatCountdown(countdown)}`}
+        </span>
+        <span aria-hidden="true">·</span>
+        <span className="whitespace-nowrap">{lesson.duration_minutes} min</span>
       </p>
 
       {link ? (

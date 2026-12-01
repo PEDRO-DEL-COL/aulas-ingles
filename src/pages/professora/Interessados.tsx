@@ -201,7 +201,7 @@ export default function Interessados() {
     <div className="space-y-4">
       <Link
         to="/app/professora/mais"
-        className="inline-block text-sm font-medium text-primary underline-offset-4 hover:underline"
+        className="tap-link text-sm font-medium text-primary underline-offset-4 hover:underline"
       >
         Voltar para Mais
       </Link>

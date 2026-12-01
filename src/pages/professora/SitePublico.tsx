@@ -496,7 +496,7 @@ function TestimonialsSection() {
                   <Button
                     size="icon"
                     variant="ghost"
-                    className="size-9"
+                    className="size-10 md:size-9"
                     aria-label={`Subir ${t.author_name}`}
                     disabled={busy || i === 0}
                     onClick={() => move(i, -1)}
@@ -506,7 +506,7 @@ function TestimonialsSection() {
                   <Button
                     size="icon"
                     variant="ghost"
-                    className="size-9"
+                    className="size-10 md:size-9"
                     aria-label={`Descer ${t.author_name}`}
                     disabled={busy || i === all.length - 1}
                     onClick={() => move(i, 1)}
@@ -561,7 +561,7 @@ export default function SitePublico() {
     <div className="space-y-6">
       <Link
         to="/app/professora/mais"
-        className="inline-block text-sm font-medium text-primary underline-offset-4 hover:underline"
+        className="tap-link text-sm font-medium text-primary underline-offset-4 hover:underline"
       >
         Voltar para Mais
       </Link>

@@ -18,7 +18,7 @@ import { useQuery } from '@/lib/data/useQuery'
 const BACK = (
   <Link
     to="/app/professora/alunos"
-    className="inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
+    className="tap-link gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
   >
     <ArrowLeft aria-hidden="true" className="size-4" />
     Alunos
@@ -69,7 +69,7 @@ export default function AlunoFicha() {
           A ficha pode ter sido removida. Volte para a lista de alunos.
         </EmptyState>
       ) : (
-        <>
+        <div className="grid items-start gap-4 lg:grid-cols-2">
           <StudentForm
             student={student.data}
             plans={plans.data}
@@ -91,10 +91,10 @@ export default function AlunoFicha() {
             }}
           />
           {student.data ? (
-            <>
+            <div className="space-y-4">
               <Link
                 to={`/app/professora/financeiro?aluno=${student.data.id}`}
-                className="inline-block text-sm font-medium text-primary underline-offset-4 hover:underline"
+                className="tap-link text-sm font-medium text-primary underline-offset-4 hover:underline"
               >
                 Lançar cobrança para este aluno
               </Link>
@@ -106,14 +106,14 @@ export default function AlunoFicha() {
               />
               <PrivateNotesSection studentId={student.data.id} timezone={timezone} />
               <RecentLessonsSection studentId={student.data.id} timezone={timezone} />
-            </>
+            </div>
           ) : (
             <p className="text-sm text-muted-foreground">
               Depois de cadastrar, você poderá definir horários fixos, responsáveis e
               anotações.
             </p>
           )}
-        </>
+        </div>
       )}
     </div>
   )

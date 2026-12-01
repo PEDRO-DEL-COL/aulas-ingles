@@ -39,7 +39,7 @@ export default function AulaDetalhe() {
     <div className="space-y-4">
       <Link
         to="/app/aluno/historico"
-        className="inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
+        className="tap-link gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
       >
         <ArrowLeft aria-hidden="true" className="size-4" /> Histórico
       </Link>

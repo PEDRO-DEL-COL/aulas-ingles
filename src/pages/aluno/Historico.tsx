@@ -82,7 +82,7 @@ export default function Historico() {
                   ) : null}
                   <Link
                     to={`/app/aluno/aulas/${l.id}`}
-                    className="self-start text-sm font-medium text-primary underline-offset-4 hover:underline"
+                    className="tap-link self-start text-sm font-medium text-primary underline-offset-4 hover:underline"
                   >
                     Ver detalhes
                   </Link>

@@ -155,7 +155,7 @@ export default function Hoje() {
           )}
           <Link
             to="/app/professora/financeiro"
-            className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+            className="tap-link text-sm font-medium text-primary underline-offset-4 hover:underline"
           >
             Abrir o financeiro
           </Link>

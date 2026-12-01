@@ -210,7 +210,7 @@ export default function Perfil() {
         </p>
         <Link
           to="/privacidade"
-          className="self-start text-sm font-medium text-primary underline-offset-4 hover:underline"
+          className="tap-link self-start text-sm font-medium text-primary underline-offset-4 hover:underline"
         >
           Ler privacidade e termos
         </Link>

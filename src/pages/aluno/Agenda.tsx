@@ -96,7 +96,7 @@ export default function Agenda() {
                           </p>
                         ) : null}
                         {canStudentCancel(l, now) ? (
-                          <div className="self-start">
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 self-start">
                             <Button
                               variant="outline"
                               size="sm"
@@ -106,7 +106,7 @@ export default function Agenda() {
                               Cancelar aula
                             </Button>
                             {readOnly ? (
-                              <p className="mt-1 text-xs text-muted-foreground">
+                              <p className="min-w-0 text-xs text-muted-foreground">
                                 {PREVIEW_UNAVAILABLE}
                               </p>
                             ) : null}
@@ -114,7 +114,7 @@ export default function Agenda() {
                         ) : null}
                         <Link
                           to={`/app/aluno/aulas/${l.id}`}
-                          className="self-start text-sm font-medium text-primary underline-offset-4 hover:underline"
+                          className="tap-link self-start text-sm font-medium text-primary underline-offset-4 hover:underline"
                         >
                           Ver detalhes
                         </Link>

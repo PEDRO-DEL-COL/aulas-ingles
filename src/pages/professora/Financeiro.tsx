@@ -230,6 +230,7 @@ export default function Financeiro() {
           <Button
             key={t.value}
             size="sm"
+            className="h-10 md:h-9"
             variant={status === t.value ? 'default' : 'outline'}
             aria-pressed={status === t.value}
             onClick={() => setStatus(t.value)}
@@ -250,7 +251,7 @@ export default function Financeiro() {
             : 'Tente outra aba, busca ou mês.'}
         </EmptyState>
       ) : (
-        <ul className="space-y-3">
+        <ul className="grid items-start gap-3 md:grid-cols-2">
           {list.map((i) => (
             <li key={i.id}>
               <InvoiceCard

@@ -75,7 +75,7 @@ export default function Inicio() {
           )}
           <Link
             to="/app/aluno/financeiro"
-            className="mt-auto inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
+            className="tap-link mt-auto gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
           >
             Ver financeiro <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
