@@ -29,7 +29,7 @@ export function Plans() {
       aria-labelledby="titulo-planos"
       className="scroll-mt-20 py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading id="titulo-planos" eyebrow="Planos">
           Escolha o jeito que combina com a sua rotina
         </SectionHeading>

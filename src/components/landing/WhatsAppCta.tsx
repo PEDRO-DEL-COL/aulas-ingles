@@ -22,7 +22,10 @@ export function WhatsAppCta({ children, variant, size, className }: Props) {
       asChild
       variant={variant}
       size={size}
-      className={cn('rounded-full px-6 text-base font-bold', className)}
+      className={cn(
+        'h-auto min-h-11 rounded-full px-6 py-3 text-center text-base font-bold whitespace-normal',
+        className,
+      )}
     >
       <a href={link} target="_blank" rel="noopener noreferrer">
         <MessageCircle aria-hidden="true" />

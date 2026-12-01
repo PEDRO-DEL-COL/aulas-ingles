@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 
 export default function NotFound() {
   return (
-    <main className="mx-auto flex min-h-svh max-w-3xl flex-col items-start justify-center gap-4 bg-background p-6">
+    <main className="mx-auto flex min-h-svh max-w-6xl flex-col items-center justify-center gap-4 bg-background px-4 py-6 text-center sm:px-6 lg:px-8">
       <Logo variant="horizontal" size={44} />
       <svg
         aria-hidden="true"

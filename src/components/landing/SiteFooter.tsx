@@ -6,7 +6,7 @@ import { brand } from '@/config/brand'
 import { usePublicSite } from './usePublicSite'
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const
-const linkClass = 'underline underline-offset-4'
+const linkClass = 'tap-link underline underline-offset-4'
 
 export function SiteFooter() {
   const { social } = brand
@@ -14,7 +14,7 @@ export function SiteFooter() {
   return (
     <footer className="bg-muted">
       <div className="airmail-stripe h-1.5" aria-hidden="true" />
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-start md:justify-between">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 pt-10 pb-28 sm:px-6 md:flex-row md:items-start md:justify-between md:pb-10">
         <div>
           <Logo size={44} />
           <p className="mt-1 font-script text-2xl text-terracotta-text">
@@ -26,7 +26,7 @@ export function SiteFooter() {
           </p>
         </div>
         <nav aria-label="Rodapé">
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          <ul className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
             <li>
               <Link className={linkClass} to="/privacidade#privacidade">
                 Privacidade

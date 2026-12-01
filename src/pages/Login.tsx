@@ -60,11 +60,14 @@ export default function Login() {
     <AuthScreen
       title="Entrar"
       footer={
-        <div className="flex flex-wrap gap-x-4 gap-y-2">
-          <Link to="/" className="text-primary underline underline-offset-4">
+        <div className="flex flex-wrap gap-x-4 gap-y-1">
+          <Link to="/" className="tap-link text-primary underline underline-offset-4">
             Voltar ao site
           </Link>
-          <Link to="/privacidade" className="text-primary underline underline-offset-4">
+          <Link
+            to="/privacidade"
+            className="tap-link text-primary underline underline-offset-4"
+          >
             Privacidade e termos
           </Link>
         </div>

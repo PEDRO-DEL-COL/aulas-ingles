@@ -313,7 +313,7 @@ function PrivacidadePage() {
         </Link>
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-primary underline-offset-4 hover:underline"
+          className="tap-link gap-1.5 text-sm font-medium text-primary underline-offset-4 hover:underline"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
           Voltar para a página inicial
@@ -346,15 +346,18 @@ function PrivacidadePage() {
           <p className="font-semibold">Sumário</p>
           <div className="mt-3 grid gap-6 text-sm sm:grid-cols-2">
             <div>
-              <a href="#privacidade" className="font-medium underline underline-offset-4">
+              <a
+                href="#privacidade"
+                className="tap-link font-medium underline underline-offset-4"
+              >
                 Política de Privacidade
               </a>
-              <ul className="mt-2 space-y-1">
+              <ul className="mt-1 space-y-0">
                 {privacidade.map((s) => (
                   <li key={s.id}>
                     <a
                       href={`#${s.id}`}
-                      className="text-muted-foreground hover:underline"
+                      className="tap-link text-muted-foreground hover:underline"
                     >
                       {s.title}
                     </a>
@@ -363,15 +366,18 @@ function PrivacidadePage() {
               </ul>
             </div>
             <div>
-              <a href="#termos" className="font-medium underline underline-offset-4">
+              <a
+                href="#termos"
+                className="tap-link font-medium underline underline-offset-4"
+              >
                 Termos de Uso
               </a>
-              <ul className="mt-2 space-y-1">
+              <ul className="mt-1 space-y-0">
                 {termos.map((s) => (
                   <li key={s.id}>
                     <a
                       href={`#${s.id}`}
-                      className="text-muted-foreground hover:underline"
+                      className="tap-link text-muted-foreground hover:underline"
                     >
                       {s.title}
                     </a>
@@ -388,7 +394,7 @@ function PrivacidadePage() {
         </div>
       </main>
       <footer className="mt-16 border-t pt-6 text-sm text-muted-foreground">
-        <Link to="/" className="underline underline-offset-4">
+        <Link to="/" className="tap-link underline underline-offset-4">
           Voltar para a página inicial
         </Link>
       </footer>

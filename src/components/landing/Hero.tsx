@@ -34,7 +34,7 @@ export function Hero() {
             </WhatsAppCta>
             <a
               href="#como-funciona"
-              className="inline-flex h-11 items-center rounded-full border-2 border-primary px-6 font-bold text-primary hover:bg-ocean-soft"
+              className="inline-flex min-h-11 items-center rounded-full border-2 border-primary px-6 font-bold text-primary hover:bg-ocean-soft"
             >
               Veja como funciona
             </a>

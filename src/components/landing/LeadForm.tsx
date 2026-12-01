@@ -100,7 +100,7 @@ export function LeadForm() {
     <section
       id="aula-experimental"
       aria-labelledby="titulo-lead"
-      className="scroll-mt-20 px-4 pb-16 sm:px-6 sm:pb-24"
+      className="scroll-mt-20 px-4 pb-16 sm:px-6 sm:pb-24 lg:px-8"
     >
       <div className="mx-auto max-w-2xl">
         <SectionHeading id="titulo-lead" eyebrow="Aula experimental" center>
@@ -202,11 +202,14 @@ export function LeadForm() {
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor={ids.consent} className="flex items-start gap-3 text-sm">
+                <label
+                  htmlFor={ids.consent}
+                  className="-mx-2 flex min-h-11 cursor-pointer items-start gap-3 rounded-lg p-2 text-sm"
+                >
                   <input
                     id={ids.consent}
                     type="checkbox"
-                    className="mt-0.5 size-5 shrink-0 accent-primary"
+                    className="mt-0.5 size-6 shrink-0 accent-primary"
                     checked={consent}
                     aria-invalid={errors.consent ? true : undefined}
                     aria-describedby={describe('consent')}
@@ -217,7 +220,7 @@ export function LeadForm() {
                     <Link
                       to="/privacidade"
                       target="_blank"
-                      className="font-medium text-primary underline underline-offset-4"
+                      className="tap-link font-medium text-primary underline underline-offset-4"
                     >
                       política de privacidade
                     </Link>
@@ -248,7 +251,7 @@ export function LeadForm() {
                 type="submit"
                 size="lg"
                 disabled={status === 'sending'}
-                className="w-full rounded-full text-base font-bold"
+                className="h-auto min-h-11 w-full rounded-full py-3 text-base font-bold whitespace-normal"
               >
                 {status === 'sending' ? 'Enviando…' : 'Quero minha aula experimental'}
               </Button>

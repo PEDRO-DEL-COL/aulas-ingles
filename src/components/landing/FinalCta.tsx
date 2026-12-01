@@ -4,7 +4,11 @@ import { WhatsAppCta } from './WhatsAppCta'
 
 export function FinalCta() {
   return (
-    <section aria-labelledby="titulo-cta" className="px-4 pb-16 sm:px-6 sm:pb-24">
+    <section
+      aria-labelledby="titulo-cta"
+      id="cta-final"
+      className="px-4 pb-16 sm:px-6 sm:pb-24 lg:px-8"
+    >
       <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-primary px-6 py-14 text-center text-primary-foreground sm:px-12">
         <RouteArc className="absolute -right-4 bottom-2 w-64 text-gold/70 sm:w-96" />
         <div className="relative">

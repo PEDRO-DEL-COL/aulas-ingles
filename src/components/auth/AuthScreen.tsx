@@ -67,7 +67,7 @@ export function UnconfiguredNotice() {
     <AuthScreen
       title="Login ainda não configurado"
       footer={
-        <Link to="/" className="text-primary underline underline-offset-4">
+        <Link to="/" className="tap-link text-primary underline underline-offset-4">
           Voltar ao site
         </Link>
       }

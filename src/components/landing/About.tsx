@@ -34,7 +34,7 @@ export function About() {
       aria-labelledby="titulo-sobre"
       className="scroll-mt-20 py-16 sm:py-24"
     >
-      <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 sm:px-6 md:grid-cols-[auto_1fr] md:gap-16">
+      <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 sm:px-6 md:grid-cols-[auto_1fr] md:gap-16 lg:px-8">
         <Reveal className="relative mx-auto w-56 sm:w-72">
           <div className="relative rotate-2 rounded-md bg-card p-3 pb-10 shadow-md ring-1 ring-border">
             {showPhoto ? (
@@ -96,7 +96,7 @@ export function About() {
         </div>
       </div>
       {groups.length > 0 ? (
-        <div className="mx-auto mt-12 max-w-6xl px-4 sm:px-6">
+        <div className="mx-auto mt-12 max-w-6xl px-4 sm:px-6 lg:px-8">
           <h3 className="mb-6 font-heading text-2xl font-bold text-primary">Currículo</h3>
           <div className="grid gap-4 sm:grid-cols-2">
             {groups.map((g) => (

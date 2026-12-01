@@ -39,7 +39,7 @@ export function HowItWorks() {
       aria-labelledby="titulo-como"
       className="relative scroll-mt-20 bg-muted pt-16 pb-20 sm:pt-24 sm:pb-28"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading id="titulo-como" eyebrow="Como funcionam as aulas">
           Do primeiro contato à fluência, em quatro passos
         </SectionHeading>
