@@ -13,6 +13,7 @@ import {
 const base: StudentFormValues = {
   full_name: 'Ana Souza',
   email: 'ana@gmail.com',
+  portal_access: true,
   phone: '',
   birth_date: '',
   is_minor: false,
@@ -26,6 +27,26 @@ const base: StudentFormValues = {
   status: 'ativo',
   notes_public: '',
 }
+
+describe('validateStudentForm: aluno externo', () => {
+  it('externo sem e-mail é aceito', () => {
+    expect(
+      validateStudentForm({ ...base, portal_access: false, email: '' }, '2026-12-08'),
+    ).toEqual({})
+  })
+  it('portal sem e-mail dá erro', () => {
+    expect(
+      validateStudentForm({ ...base, portal_access: true, email: '  ' }, '2026-12-08')
+        .email,
+    ).toBeTruthy()
+  })
+  it('e-mail inválido continua erro, também no externo', () => {
+    expect(
+      validateStudentForm({ ...base, portal_access: false, email: 'x@y' }, '2026-12-08')
+        .email,
+    ).toBeTruthy()
+  })
+})
 
 describe('isValidEmail', () => {
   it('aceita e rejeita', () => {

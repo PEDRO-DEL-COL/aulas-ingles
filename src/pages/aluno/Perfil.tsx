@@ -116,7 +116,7 @@ export default function Perfil() {
             <Label htmlFor="p-email">E-mail</Label>
             <Input
               id="p-email"
-              value={readOnly ? student.email : profile.email}
+              value={readOnly ? (student.email ?? '') : profile.email}
               readOnly
             />
             <p className="text-xs text-muted-foreground">

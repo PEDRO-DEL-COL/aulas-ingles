@@ -9,6 +9,7 @@ export function emptyStudentValues(): StudentFormValues {
   return {
     full_name: '',
     email: '',
+    portal_access: true,
     phone: '',
     birth_date: '',
     is_minor: false,
@@ -27,7 +28,8 @@ export function emptyStudentValues(): StudentFormValues {
 export function valuesFromStudent(s: StudentRecord, timezone: string): StudentFormValues {
   return {
     full_name: s.full_name,
-    email: s.email,
+    email: s.email ?? '',
+    portal_access: s.portal_access,
     phone: s.phone ?? '',
     birth_date: s.birth_date ?? '',
     is_minor: s.is_minor,
@@ -63,7 +65,8 @@ export function payloadFromValues(
   }
   return {
     full_name: v.full_name.trim(),
-    email: v.email.trim().toLowerCase(),
+    email: v.email.trim() === '' ? null : v.email.trim().toLowerCase(),
+    portal_access: v.portal_access,
     phone: orNull(v.phone),
     birth_date: orNull(v.birth_date),
     is_minor: v.is_minor,
@@ -81,17 +84,20 @@ export function payloadFromValues(
 
 /** Busca por nome/e-mail (sem acento, sem diferenciar maiúsculas) e filtro por situação. */
 export function filterStudents<
-  T extends Pick<StudentRecord, 'full_name' | 'email' | 'status'>,
+  T extends Pick<StudentRecord, 'full_name' | 'email' | 'status'> &
+    Partial<Pick<StudentRecord, 'portal_access'>>,
 >(
   students: readonly T[],
   search: string,
   status: StudentRecord['status'] | 'todos',
+  access: 'todos' | 'portal' | 'externo' = 'todos',
 ): T[] {
   const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
   const q = norm(search.trim())
   return students.filter(
     (s) =>
       (status === 'todos' || s.status === status) &&
-      (q === '' || norm(s.full_name).includes(q) || norm(s.email).includes(q)),
+      (access === 'todos' || (access === 'externo') === (s.portal_access === false)) &&
+      (q === '' || norm(s.full_name).includes(q) || norm(s.email ?? '').includes(q)),
   )
 }

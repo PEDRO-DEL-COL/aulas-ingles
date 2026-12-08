@@ -6,9 +6,18 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ## [Não publicado]
 
+## [0.25.0] - 2026-12-08
+
+### Adicionado
+
+- Aluno externo: ficha sem acesso ao portal, só para a professora e o admin organizarem agenda, aulas, anotações e financeiro. Botão "Novo aluno externo", selo "Externo" na lista e na ficha, filtro por acesso, e-mail opcional (só contato) e ações "Dar acesso ao portal" e "Remover acesso ao portal" na ficha.
+- Importação por planilha: linha sem e-mail vira aluno externo.
+- Migration `20261208000001_external_students.sql`: `students.portal_access`, e-mail opcional, ligação de login só para fichas com acesso ao portal e testes pgTAP.
+
 ## [0.24.1] - 2026-11-30
 
 ### Corrigido
+
 - Revisão completa de responsividade e boas práticas em todas as telas, de 320px a 1920px e em celular deitado (auditoria no navegador com dados reais).
 - Cabeçalho das áreas logadas não estoura mais no celular: o "Ver como" do admin ganhou linha própria, e o nome, o "Perfil" e o "Sair" ficam sempre visíveis.
 - Nav inferior do aluno com 5 itens (o Perfil foi para o cabeçalho); rótulos curtos de 12px nas três áreas; safe-area do iOS.

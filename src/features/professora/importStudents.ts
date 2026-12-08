@@ -68,6 +68,8 @@ export const TEMPLATE_ROWS: string[][] = [
     'Não',
     'Ativo',
   ],
+  // Sem e-mail = aluno externo (sem acesso ao portal).
+  ['João Externo', '', '(11) 98765-4321', 'Básico', '', '', '', 'Não', 'Ativo'],
 ]
 
 export type ImportStatus = 'importar' | 'ja_existe' | 'erro'
@@ -151,8 +153,8 @@ export function buildImportPreview(
     if (name === '') errors.push('Nome obrigatório.')
     else if (name.length > MAX.nome) errors.push('Nome com mais de 200 caracteres.')
 
-    if (email === '') errors.push('E-mail obrigatório (use o e-mail da Conta Google).')
-    else if (!isValidEmail(email)) errors.push('E-mail inválido.')
+    // Linha sem e-mail vira aluno externo (sem acesso ao portal).
+    if (email !== '' && !isValidEmail(email)) errors.push('E-mail inválido.')
 
     let alreadyExists = false
     if (email !== '' && isValidEmail(email)) {
@@ -164,6 +166,11 @@ export function buildImportPreview(
     }
 
     let phone = get('telefone')
+    if (email === '' && errors.length === 0)
+      warnings.push(
+        'Sem e-mail: será cadastrado como aluno externo (sem acesso ao portal).',
+      )
+
     if (phone !== '' && (phone.length > MAX.telefone || whatsappNumber(phone) === null)) {
       warnings.push('Telefone inválido: foi ignorado.')
       phone = ''
@@ -210,7 +217,8 @@ export function buildImportPreview(
         result === 'importar'
           ? {
               full_name: name,
-              email,
+              email: email === '' ? null : email,
+              portal_access: email !== '',
               phone: phone || null,
               level: level || null,
               goal: goal || null,

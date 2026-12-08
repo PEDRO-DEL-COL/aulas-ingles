@@ -54,7 +54,7 @@ export async function getStudentById(studentId: string): Promise<StudentRecord |
 export async function listStudentOptions(): Promise<StudentOption[]> {
   const { data, error } = await getSupabase()
     .from('students')
-    .select('id, full_name, email, status')
+    .select('id, full_name, email, status, portal_access')
     .order('full_name', { ascending: true })
   if (error) fail(error, 'Não foi possível carregar a lista de alunos.')
   return data

@@ -40,7 +40,10 @@ export function whatsappNumber(phone: string | null | undefined): string | null 
 
 export type StudentFormValues = {
   full_name: string
+  /** Obrigatório com acesso ao portal; opcional (contato) em aluno externo. */
   email: string
+  /** false = aluno externo, sem login no portal. */
+  portal_access: boolean
   phone: string
   birth_date: string
   is_minor: boolean
@@ -67,8 +70,9 @@ export function validateStudentForm(
   if (v.full_name.trim() === '') errors.full_name = 'Informe o nome do aluno.'
   else if (v.full_name.trim().length > 200) errors.full_name = 'Use até 200 caracteres.'
 
-  if (v.email.trim() === '') errors.email = 'Informe o e-mail da conta Google do aluno.'
-  else if (!isValidEmail(v.email))
+  if (v.email.trim() === '') {
+    if (v.portal_access) errors.email = 'Informe o e-mail da conta Google do aluno.'
+  } else if (!isValidEmail(v.email))
     errors.email = 'E-mail inválido. Exemplo: nome@gmail.com.'
 
   if (v.phone.trim() !== '') {

@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils'
 import { Skeleton } from '@/components/ui/skeleton'
 import { getStudent, listActivePlans } from '@/features/professora/api'
 import { GuardianPayerSection } from '@/features/professora/components/GuardianPayerSection'
+import { PortalAccessSection } from '@/features/professora/components/PortalAccessSection'
 import { PrivateNotesSection } from '@/features/professora/components/PrivateNotesSection'
 import { RecentLessonsSection } from '@/features/professora/components/RecentLessonsSection'
 import { SchedulesSection } from '@/features/professora/components/SchedulesSection'
@@ -33,8 +34,9 @@ export default function AlunoFicha() {
   const timezone = useTimezone()
   const [params] = useSearchParams()
   const leadId = id ? null : params.get('lead')
+  const externo = !id && params.get('externo') === '1'
   useWideLayout()
-  useDocumentTitle(id ? 'Ficha do aluno' : 'Novo aluno')
+  useDocumentTitle(id ? 'Ficha do aluno' : externo ? 'Novo aluno externo' : 'Novo aluno')
 
   const plans = useQuery('prof-planos', listActivePlans)
   const student = useQuery(`prof-aluno:${id ?? 'novo'}`, async () =>
@@ -56,7 +58,11 @@ export default function AlunoFicha() {
     <div className={cn('space-y-4', !id && 'max-w-3xl')}>
       {BACK}
       <h1 className="text-2xl font-bold">
-        {id ? (student.data?.full_name ?? 'Ficha do aluno') : 'Novo aluno'}
+        {id
+          ? (student.data?.full_name ?? 'Ficha do aluno')
+          : externo
+            ? 'Novo aluno externo'
+            : 'Novo aluno'}
       </h1>
 
       {error ? (
@@ -74,10 +80,14 @@ export default function AlunoFicha() {
       ) : (
         <div className="grid items-start gap-4 lg:grid-cols-2">
           <StudentForm
+            key={`${student.data?.id ?? 'novo'}:${String(student.data?.portal_access ?? !externo)}`}
             student={student.data}
             plans={plans.data}
             timezone={timezone}
-            initialValues={lead.data ? studentPrefillFromLead(lead.data) : undefined}
+            initialValues={{
+              ...(lead.data ? studentPrefillFromLead(lead.data) : {}),
+              ...(externo ? { portal_access: false } : {}),
+            }}
             notice={
               lead.data
                 ? `Dados de ${lead.data.name} preenchidos a partir do pedido de aula experimental. Falta o e-mail da conta Google do aluno: peça pelo WhatsApp e digite abaixo.`
@@ -101,6 +111,7 @@ export default function AlunoFicha() {
               >
                 Lançar cobrança para este aluno
               </Link>
+              <PortalAccessSection student={student.data} onChanged={student.refetch} />
               <SchedulesSection studentId={student.data.id} timezone={timezone} />
               <GuardianPayerSection
                 studentId={student.data.id}

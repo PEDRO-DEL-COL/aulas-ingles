@@ -191,3 +191,7 @@ Decididas pelo usuário; ainda **não implementadas**, salvo o item 1:
 ## Logos oficiais
 
 Aguardando da professora os logos oficiais em PNG/SVG com fundo transparente (logo completo e monograma). Hoje eles são recriados em SVG em `src/components/brand/Logo.tsx`; ao recebê-los, trocar o desenho e conferir o favicon.
+
+## Migration a aplicar: aluno externo (0.25.0)
+
+Aplicar `supabase/migrations/20261208000001_external_students.sql` no banco remoto (`supabase db push`) antes de usar "Novo aluno externo". Depois rodar `supabase test db` (inclui `supabase/tests/external_students.test.sql`, ainda não executado em nenhum Postgres).

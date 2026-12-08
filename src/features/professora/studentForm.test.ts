@@ -4,6 +4,22 @@ import { emptyStudentValues, filterStudents, payloadFromValues } from './student
 
 const SP = 'America/Sao_Paulo'
 
+describe('filterStudents (acesso)', () => {
+  const list = [
+    { full_name: 'A', email: 'a@x.com', status: 'ativo' as const, portal_access: true },
+    { full_name: 'B', email: null, status: 'ativo' as const, portal_access: false },
+  ]
+  it('filtra por acesso e busca com e-mail null', () => {
+    expect(filterStudents(list, '', 'todos', 'externo').map((s) => s.full_name)).toEqual([
+      'B',
+    ])
+    expect(filterStudents(list, '', 'todos', 'portal').map((s) => s.full_name)).toEqual([
+      'A',
+    ])
+    expect(filterStudents(list, 'b', 'todos')).toHaveLength(1)
+  })
+})
+
 describe('payloadFromValues', () => {
   it('normaliza e-mail e transforma vazios em null', () => {
     const p = payloadFromValues(
@@ -16,6 +32,16 @@ describe('payloadFromValues', () => {
     expect(p.phone).toBeNull()
     expect(p.meet_link).toBeNull()
     expect(p.consent_by_guardian_at).toBeNull()
+  })
+
+  it('aluno externo sem e-mail vira email null e portal_access false', () => {
+    const p = payloadFromValues(
+      { ...emptyStudentValues(), full_name: 'Bia', portal_access: false },
+      null,
+      SP,
+    )
+    expect(p.email).toBeNull()
+    expect(p.portal_access).toBe(false)
   })
 
   it('converte a data do consentimento no fuso e preserva a original se o dia não mudou', () => {

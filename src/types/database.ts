@@ -106,7 +106,10 @@ type LeadRow = {
 type StudentRow = {
   id: string
   full_name: string
-  email: string
+  /** Null só em aluno externo (portal_access = false). */
+  email: string | null
+  /** false = aluno externo, sem login no portal. */
+  portal_access: boolean
   profile_id: string | null
   birth_date: string | null
   is_minor: boolean
@@ -362,7 +365,7 @@ export type Database = {
       }
       students: {
         Row: StudentRow
-        Insert: Partial<StudentRow> & Pick<StudentRow, 'full_name' | 'email'>
+        Insert: Partial<StudentRow> & Pick<StudentRow, 'full_name'>
         Update: Partial<StudentRow>
         Relationships: []
       }

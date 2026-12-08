@@ -30,10 +30,16 @@ async function fetchAll<T extends Row>(
 
 export async function listStudentEmails(): Promise<string[]> {
   const rows = await fetchAll(
-    (a, b) => getSupabase().from('students').select('email').order('email').range(a, b),
+    (a, b) =>
+      getSupabase()
+        .from('students')
+        .select('email')
+        .not('email', 'is', null)
+        .order('email')
+        .range(a, b),
     'Não foi possível carregar os alunos.',
   )
-  return rows.map((r) => r.email)
+  return rows.flatMap((r) => (r.email ? [r.email] : []))
 }
 
 export async function countStudents(): Promise<number> {
@@ -109,7 +115,7 @@ export async function buildStudentsExport(): Promise<string[][]> {
     ],
     ...students.map((s: Tables<'students'>) => [
       s.full_name,
-      s.email,
+      s.email ?? '',
       s.phone ?? '',
       s.level ?? '',
       s.goal ?? '',

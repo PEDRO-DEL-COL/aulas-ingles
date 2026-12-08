@@ -40,7 +40,10 @@ export function materialsOrFilter(
   return parts.join(',')
 }
 
-export type StudentOption = Pick<StudentRecord, 'id' | 'full_name' | 'email' | 'status'>
+export type StudentOption = Pick<
+  StudentRecord,
+  'id' | 'full_name' | 'email' | 'status' | 'portal_access'
+>
 
 function norm(s: string): string {
   return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -53,7 +56,7 @@ export function filterStudents<T extends Pick<StudentOption, 'full_name' | 'emai
 ): T[] {
   const q = norm(query.trim())
   if (!q) return [...students]
-  return students.filter((s) => norm(`${s.full_name} ${s.email}`).includes(q))
+  return students.filter((s) => norm(`${s.full_name} ${s.email ?? ''}`).includes(q))
 }
 
 export const STATUS_LABEL: Record<StudentOption['status'], string> = {

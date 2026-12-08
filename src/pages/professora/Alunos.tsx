@@ -1,4 +1,4 @@
-import { FileSpreadsheet, Plus, UserCheck } from 'lucide-react'
+import { FileSpreadsheet, Plus, UserCheck, UserRound } from 'lucide-react'
 import { useWideLayout } from '@/components/app/useAppLayout'
 import { useState } from 'react'
 import { Link } from 'react-router'
@@ -15,6 +15,7 @@ import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { useQuery } from '@/lib/data/useQuery'
 
 type StatusFilter = StudentRecord['status'] | 'todos'
+type AccessFilter = 'todos' | 'portal' | 'externo'
 
 const STATUS_LABEL: Record<StudentRecord['status'], string> = {
   ativo: 'Ativo',
@@ -28,8 +29,11 @@ export default function Alunos() {
   const students = useQuery('prof-alunos', listStudents)
   const [search, setSearch] = useState('')
   const [status, setStatus] = useState<StatusFilter>('ativo')
+  const [access, setAccess] = useState<AccessFilter>('todos')
 
-  const filtered = students.data ? filterStudents(students.data, search, status) : []
+  const filtered = students.data
+    ? filterStudents(students.data, search, status, access)
+    : []
 
   return (
     <div className="space-y-4">
@@ -48,10 +52,16 @@ export default function Alunos() {
               Novo aluno
             </Link>
           </Button>
+          <Button asChild variant="outline">
+            <Link to="/app/professora/alunos/novo?externo=1">
+              <UserRound aria-hidden="true" />
+              Novo aluno externo
+            </Link>
+          </Button>
         </div>
       </header>
 
-      <div className="grid gap-3 sm:grid-cols-[1fr_12rem]">
+      <div className="grid gap-3 sm:grid-cols-[1fr_12rem_12rem]">
         <div className="space-y-1.5">
           <Label htmlFor="busca">Buscar por nome ou e-mail</Label>
           <Input
@@ -74,6 +84,18 @@ export default function Alunos() {
             <option value="saiu">Saíram</option>
           </Select>
         </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="acesso">Acesso</Label>
+          <Select
+            id="acesso"
+            value={access}
+            onChange={(e) => setAccess(e.target.value as AccessFilter)}
+          >
+            <option value="todos">Todos</option>
+            <option value="portal">Com acesso ao portal</option>
+            <option value="externo">Externos</option>
+          </Select>
+        </div>
       </div>
 
       {students.error ? (
@@ -87,7 +109,8 @@ export default function Alunos() {
         </div>
       ) : students.data.length === 0 ? (
         <EmptyState title="Nenhum aluno cadastrado">
-          Toque em &quot;Novo aluno&quot; para criar a primeira ficha.
+          Toque em &quot;Novo aluno&quot; (ou &quot;Novo aluno externo&quot;, para quem
+          não vai entrar no portal) para criar a primeira ficha.
         </EmptyState>
       ) : filtered.length === 0 ? (
         <EmptyState title="Nenhum aluno encontrado">
@@ -104,7 +127,7 @@ export default function Alunos() {
                 <span className="min-w-0">
                   <span className="block truncate font-semibold">{s.full_name}</span>
                   <span className="block truncate text-sm break-all text-muted-foreground">
-                    {s.email}
+                    {s.email ?? 'Sem e-mail'}
                   </span>
                 </span>
                 <span className="flex max-w-[45%] shrink-0 flex-col items-end gap-1">
@@ -120,7 +143,8 @@ export default function Alunos() {
                   >
                     {STATUS_LABEL[s.status]}
                   </Badge>
-                  {s.profile_id ? null : (
+                  {s.portal_access ? null : <Badge tone="muted">Externo</Badge>}
+                  {!s.portal_access || s.profile_id ? null : (
                     <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
                       <UserCheck aria-hidden="true" className="size-3" />
                       aguardando login

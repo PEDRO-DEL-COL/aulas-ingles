@@ -143,7 +143,11 @@ export function StudentForm({
       ) : null}
       <Card>
         <CardTitle>Dados do aluno</CardTitle>
-        {student ? (
+        {student && !values.portal_access ? (
+          <p>
+            <Badge tone="muted">Externo</Badge>
+          </p>
+        ) : student ? (
           <p>
             {student.profile_id ? (
               <Badge tone="success">Login vinculado</Badge>
@@ -163,10 +167,20 @@ export function StudentForm({
             />
           )}
         </FormField>
+        {!student && !values.portal_access ? (
+          <p className="text-sm text-muted-foreground">
+            <Badge tone="muted">Externo</Badge> Este aluno não entra no site: você
+            organiza agenda, aulas, anotações e financeiro por aqui.
+          </p>
+        ) : null}
         <FormField
-          label="E-mail da conta Google"
+          label={
+            values.portal_access
+              ? 'E-mail da conta Google'
+              : 'E-mail para contato (opcional)'
+          }
           error={errors.email}
-          help={<GoogleHelp name={values.full_name} />}
+          help={values.portal_access ? <GoogleHelp name={values.full_name} /> : undefined}
         >
           {(p) => (
             <Input
@@ -335,7 +349,11 @@ export function StudentForm({
         <FormField
           label="Observações visíveis ao aluno"
           error={errors.notes_public}
-          help="O aluno vê este texto na área dele."
+          help={
+            values.portal_access
+              ? 'O aluno vê este texto na área dele.'
+              : 'Aluno externo não acessa o portal: este texto fica só para você.'
+          }
         >
           {(p) => (
             <Textarea

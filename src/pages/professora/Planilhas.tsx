@@ -124,7 +124,13 @@ export default function Planilhas() {
         <div className="space-y-2 rounded-xl border bg-card p-4 text-sm shadow-sm">
           <p>
             Comece pelo modelo, preencha uma linha por aluno e salve como CSV.
-            &quot;Nome&quot; e &quot;E-mail&quot; são obrigatórios.
+            &quot;Nome&quot; é obrigatório e a coluna &quot;E-mail&quot; deve existir.
+          </p>
+          <p>
+            <strong>Linha sem e-mail vira aluno externo</strong>: a ficha existe só na sua
+            área (agenda, aulas, anotações e financeiro) e o aluno não entra no portal.
+            Importar a mesma planilha de novo duplica os externos, porque não há e-mail
+            para reconhecê-los.
           </p>
           <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
             <li>
@@ -290,7 +296,7 @@ function PreviewItem({ row }: { row: ImportRow }) {
         <div className="min-w-0">
           <p className="truncate font-semibold">{row.name || '(sem nome)'}</p>
           <p className="truncate text-sm text-muted-foreground">
-            {row.email || '(sem e-mail)'} · linha {row.line}
+            {row.email || '(sem e-mail: aluno externo)'} · linha {row.line}
           </p>
         </div>
         <Badge tone={TONE[row.status]}>{LABEL[row.status]}</Badge>

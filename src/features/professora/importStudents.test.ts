@@ -9,8 +9,20 @@ describe('buildImportPreview', () => {
   it('aceita o modelo', () => {
     const p = buildImportPreview([TEMPLATE_HEADERS, ...TEMPLATE_ROWS], [], plans)
     expect(p.fatal).toBeNull()
-    expect(p.counts).toEqual({ importar: 1, ja_existe: 0, erro: 0 })
+    expect(p.counts).toEqual({ importar: 2, ja_existe: 0, erro: 0 })
     expect(p.rows[0]?.student?.email).toBe('maria.exemplo@gmail.com')
+  })
+
+  it('linha sem e-mail vira aluno externo', () => {
+    const p = buildImportPreview(
+      [H, ['Bia', '', '', '', '', ''], ['Caio', 'caio@x.com', '', '', '', '']],
+      [],
+      plans,
+    )
+    expect(p.counts).toEqual({ importar: 2, ja_existe: 0, erro: 0 })
+    expect(p.rows[0]?.student).toMatchObject({ email: null, portal_access: false })
+    expect(p.rows[0]?.warnings.join()).toMatch(/externo/)
+    expect(p.rows[1]?.student).toMatchObject({ email: 'caio@x.com', portal_access: true })
   })
 
   it('falha sem colunas obrigatórias', () => {

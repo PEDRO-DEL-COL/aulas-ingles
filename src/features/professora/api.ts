@@ -291,6 +291,22 @@ export async function updateStudent(
   return data
 }
 
+/**
+ * Dá ou tira o acesso ao portal. Com `enable`, exige o e-mail Google (o banco liga o login
+ * à ficha no primeiro acesso). Sem acesso, o banco desliga o login da ficha; nada é apagado.
+ */
+export async function setPortalAccess(
+  id: string,
+  enable: { email: string } | false,
+): Promise<StudentRecord> {
+  return updateStudent(
+    id,
+    enable
+      ? { portal_access: true, email: enable.email.trim().toLowerCase() }
+      : { portal_access: false },
+  )
+}
+
 export async function listRecentLessons(
   studentId: string,
   limit = 10,

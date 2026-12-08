@@ -158,7 +158,7 @@ function StudentPicker() {
                     <span className="min-w-0">
                       <span className="block truncate font-medium">{s.full_name}</span>
                       <span className="block truncate text-xs text-muted-foreground">
-                        {s.email}
+                        {s.email ?? 'Aluno externo'}
                       </span>
                     </span>
                     <Badge tone={s.status === 'ativo' ? 'success' : 'muted'}>
